@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title>Camagru!</title>
+		<meta name="description" content="Make and share images!">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" href="./style.css">
+	</head>
+
+
+	<body>
+		<header>
+			<h1 class="title">
+				CAMAGRU!
+			</h1>
+		</header>
+
+		<div class="body-container">
+			<div class="main-content-container">
+				<button id="pause" onclick="pauseWebcam()" disabled></button>
+
+				<video class="video" id="webcam" autoplay="true"></video>
+
+				<button onclick="capture()">capture</button>
+
+				<canvas id="canvas"></canvas>
+			</div>
+			<div class="sidebar-container">
+				first sidebar div
+			</div>
+		</div>
+
+		<footer>
+			<div>
+				This website was made by Sacha DERET using primitive web tools.
+				Do not redistribute content from this website without authorization.
+			</div>
+			<div>
+				©Sachadow 2023
+			</div>
+		</footer>
+
+		<script src="./script.js" async defer></script>
+	</body>
+</html>
