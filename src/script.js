@@ -2,6 +2,8 @@ var video = document.querySelector("#webcam");
 
 var pauseButton = document.querySelector("#pause");
 
+var canvas = document.getElementById("canvas");
+
 var isPaused = false;
 pauseButton.disabled = true;
 pauseButton.textContent = "Pause";
@@ -37,10 +39,18 @@ video.onplay = () => {
 }
 
 function capture() {
-	var canvas = document.getElementById("canvas");
 	canvas.width = video.videoWidth;
 	canvas.height = video.videoHeight;
 	canvas
 	  .getContext("2d")
 	  .drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
+}
+
+function drawImage() {
+	var image = new Image();
+	image.src = "./But_aserua1.webp";
+	canvas
+	  .getContext("2d")
+	  .drawImage(image, 0, 0);
+	console.log('drew battler!')
 }

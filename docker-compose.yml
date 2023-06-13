@@ -1,0 +1,9 @@
+version: '3'
+services:
+  web:
+    container_name: camagru-php
+    image: camagru:php_img
+    build:
+      context: ./
+    ports:
+      - 8888:80
