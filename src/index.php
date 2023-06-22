@@ -24,12 +24,13 @@
 				<video class="video" id="webcam" autoplay="true"></video>
 
 				<button onclick="capture()">capture</button>
-				<button onclick="drawImage()">draw battler</button>
+				<button onclick="drawImage('./But_aserua1.webp')">draw image</button>
 
 				<canvas id="canvas"></canvas>
 			</div>
 			<div class="sidebar-container">
 				first sidebar div
+				<img src='./But_aserua1.webp' style="cursor:grab"/> 
 			</div>
 		</div>
 
