@@ -39,6 +39,15 @@ body {
 	flex-direction: column;
 }
 
+.stickers-container {
+	display: flex;
+	justify-content: center;
+}
+
+.stickers-container .sticker {
+	width: 50%;
+}
+
 
 header {
 	background-color: #CCCCCC;

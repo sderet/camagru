@@ -30,7 +30,9 @@
 			</div>
 			<div class="sidebar-container">
 				first sidebar div
-				<img src='./But_aserua1.webp' style="cursor:grab"/> 
+				<div class="stickers-container">
+					<img class="sticker" src='./But_aserua1.webp' style="cursor:grab"/>
+				</div>
 			</div>
 		</div>
 

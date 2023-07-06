@@ -1,16 +1,19 @@
-video = document.querySelector("#webcam");
+var video = document.querySelector("#webcam");
 
-pauseButton = document.querySelector("#pause");
+var pauseButton = document.querySelector("#pause");
 
-canvas = document.getElementById("canvas");
+var canvas = document.getElementById("canvas");
 
-canvasctx = canvas.getContext("2d");
+canvas.width = 0;
+canvas.height= 0;
 
-isPaused = false;
+var canvasctx = canvas.getContext("2d");
+
+var isPaused = false;
 pauseButton.disabled = true;
 pauseButton.textContent = "Pause";
 
-canvasBuffer = null;
+var canvasBuffer = null;
 
 if (navigator.mediaDevices.getUserMedia) {
   navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } })
@@ -25,9 +28,17 @@ if (navigator.mediaDevices.getUserMedia) {
 
 function pauseWebcam () {
 	if (isPaused === false)
+	{
 		video.pause();
+		video.style.display = "none";
+		capture();
+	}
 	else
+	{
 		video.play();
+		video.style.display = "block";
+		flushcanvas();
+	}
 }
 
 video.onpause = () => {
@@ -45,6 +56,11 @@ function capture() {
 	canvas.height = video.videoHeight;
 	canvasctx.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
 	console.log("drew canvas")
+}
+
+function flushcanvas() {
+	canvas.width = 0;
+	canvas.height = 0;
 }
 
 function drawImage(imageSrc) {
