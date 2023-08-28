@@ -23,15 +23,18 @@
 
 				<video class="video" id="webcam" autoplay="true"></video>
 
-				<button onclick="capture()">capture</button>
-				<button onclick="drawImage('./But_aserua1.webp')">draw image</button>
+				<!-- <button onclick="capture()">capture</button> -->
+				<!-- <button onclick="drawImage('./img/But_aserua1.webp')">draw image</button> -->
 
-				<canvas id="canvas"></canvas>
+				<canvas id="canvas" class="video"></canvas>
 			</div>
 			<div class="sidebar-container">
 				first sidebar div
 				<div class="stickers-container">
-					<img class="sticker" src='./But_aserua1.webp' style="cursor:grab"/>
+					<img class="sticker" src='./img/But_aserua1.webp' style="cursor:grab"/>
+					<img class="sticker" src='./img/leosword.png' style="cursor:grab"/>
+					<img class="sticker" src='./img/But_aserua1.webp' style="cursor:grab"/>
+					<img class="sticker" src='./img/But_aserua1.webp' style="cursor:grab"/>
 				</div>
 			</div>
 		</div>

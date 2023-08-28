@@ -2,6 +2,7 @@ body {
 	padding: 10px;
 	margin: 0px;
 	font-family: Arial, Helvetica, sans-serif;
+	background-color: #333333;
 }
 
 .body-container {
@@ -24,6 +25,17 @@ body {
 	align-items: center;
 }
 
+.main-content-container * {
+	margin-bottom: 10px;
+}
+
+.video {
+	border-radius: 10px;
+	border-width: 3px;
+	border-color: blueviolet;
+	border-style: solid;
+}
+
 .sidebar-container {
 	padding-top: 15px;
 	padding-bottom: 15px;
@@ -42,6 +54,7 @@ body {
 .stickers-container {
 	display: flex;
 	justify-content: center;
+	flex-wrap: wrap;
 }
 
 .stickers-container .sticker {

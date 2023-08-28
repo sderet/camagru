@@ -4,8 +4,14 @@ var pauseButton = document.querySelector("#pause");
 
 var canvas = document.getElementById("canvas");
 
+var dragged_image = "./img/leosword.png"
+var dragged_image_offsetX = 0
+var dragged_image_offsetY = 0
+
+
 canvas.width = 0;
 canvas.height= 0;
+canvas.style.display = "none";
 
 var canvasctx = canvas.getContext("2d");
 
@@ -56,11 +62,13 @@ function capture() {
 	canvas.height = video.videoHeight;
 	canvasctx.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
 	console.log("drew canvas")
+	canvas.style.display = "block";
 }
 
 function flushcanvas() {
 	canvas.width = 0;
 	canvas.height = 0;
+	canvas.style.display = "none";
 }
 
 function drawImage(imageSrc) {
@@ -96,10 +104,10 @@ function saveCurrentCanvas(e) {
 function drawTempPosition(e) {
 	e.preventDefault();
 	
-	var posX = e.pageX - canvas.offsetLeft - 170;
-	var posY = e.pageY - canvas.offsetTop - 240;
+	var posX = e.pageX - canvas.offsetLeft - dragged_image_offsetX;
+	var posY = e.pageY - canvas.offsetTop - dragged_image_offsetY;
 	var image = new Image();
-	image.src = './But_aserua1.webp';
+	image.src = dragged_image;
 	image.onload = () => {
 		canvasctx.putImageData(canvasBuffer, 0, 0);
 		canvasctx.drawImage(image, posX, posY);
@@ -112,6 +120,18 @@ function restoreCanvas(e) {
 	canvasctx.putImageData(canvasBuffer, 0, 0);
 	console.log("restored canvas!");
 }
+
+function selectSticker(e) {
+	dragged_image = this.src
+	dragged_image_offsetX = this.naturalWidth / 2
+	dragged_image_offsetY = this.naturalHeight / 2
+}
+
+let items = document.querySelectorAll('.sticker');
+items.forEach(function (item) {
+  item.addEventListener('dragstart', selectSticker);
+  //item.addEventListener('dragend', handleDragEnd);
+});
 
 canvas.addEventListener("dragenter", (event) => { saveCurrentCanvas(event) });
   
