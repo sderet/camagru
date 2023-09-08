@@ -15,6 +15,28 @@
 			<h1 class="title">
 				CAMAGRU!
 			</h1>
+		<?php
+			//These are the defined authentication environment in the db service
+
+			$servername = "127.0.0.1";
+
+			// The MySQL service named in the docker-compose.yml.
+			$database = 'db';
+
+			// Database use name
+			$user = 'MYSQL_USER';
+
+			//database user password
+			$pass = 'MYSQL_PASSWORD';
+
+			// check the MySQL connection status
+			$conn = new mysqli($database, $user, $pass);
+			if ($conn->connect_error) {
+				die("Connection failed: " . $conn->connect_error);
+			} else {
+				echo "Connected to MySQL server successfully!";
+			}
+		?>
 		</header>
 
 		<div class="body-container">
