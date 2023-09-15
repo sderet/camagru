@@ -30,12 +30,25 @@
 			$pass = 'MYSQL_PASSWORD';
 
 			// check the MySQL connection status
-			$conn = new mysqli($database, $user, $pass);
-			if ($conn->connect_error) {
-				die("Connection failed: " . $conn->connect_error);
+			$mysqli = new mysqli($database, $user, $pass);
+			if ($mysqli->connect_error) {
+				die("Connection failed: " . $mysqli->connect_error);
 			} else {
 				echo "Connected to MySQL server successfully!";
 			}
+
+			$result = $mysqli->query('USE MYSQL_DATABASE');
+			if ($result == false) {
+				echo "Failed to use a database";
+			}
+			else {
+				echo "USE MYSQL_DATABASE works!";
+			}
+			$result = $mysqli->query('CREATE TABLE users (userID int, username varchar(40), salt varchar(10), password varchar(255))');
+			if ($result == false) {
+				echo "Failed to create a table";
+			}
+			//var_dump($result);
 		?>
 		</header>
 
