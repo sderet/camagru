@@ -1,8 +1,8 @@
 version: '3'
 services:
   db:
-    image: mysql:8.0
     container_name: camagru-sql
+    image: mysql:8.0
     restart: always
     environment:
       MYSQL_ROOT_PASSWORD: MYSQL_ROOT_PASSWORD
@@ -12,6 +12,7 @@ services:
     ports:
       - "8082:3306"
     volumes:
+      - ./sql_src/:/docker-entrypoint-initdb.d
       - dbdata:/var/lib/mysql
   web:
     container_name: camagru-php
