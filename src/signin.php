@@ -1,3 +1,30 @@
+<?php
+	require_once "config.php";
+
+	if($_SERVER["REQUEST_METHOD"] == "POST"){
+	        if ( !isset($_POST['username'], $_POST['mail'], $_POST['password'], $_POST['confirmpassword']) ) {
+	        	// Could not get the data that should have been sent.
+	        	exit('Please fill in all fields.');
+	        }
+
+	        // Find if there are any users with this username or mail
+	        $stmt = $mysqli->prepare("SELECT id FROM users WHERE username = ? OR mail = ?");
+	            
+	        $stmt->bind_param("ss", $_POST['username'], $_POST['mail']);
+
+	        $stmt->store_result();
+
+	        if ($stmt->num_rows > 0) {
+	                echo 'User already exists with this username or email address. Please use a different username or email address!';
+	        }
+	        else {
+			header('Location: login.php');
+	        }
+
+	        $stmt->close();
+	}
+?>
+
 <!DOCTYPE html>
 <html>
 	<head>
@@ -18,16 +45,17 @@
 		</header>
 
 		<div class="body-container">
-			<div class="main-content-container">
-                                Username:
-				<input> </input>
-                                Email address:
-				<input> </input>
-                                Password:
-				<input> </input>
-                                Confirm your password:
-				<input> </input>
-			</div>
+			<form action="signin.php" method="post" class="main-content-container">
+                               	<label for="username">Username:</label>
+				<input id="username" type="text" name="username" required="" />
+                                <label for="mail">Email address:</label>
+				<input id="mail" type="mail" name="mail" required="" />
+                                <label for="password">Password:</label>
+				<input id="password" type="password" name="password" required="" />
+                                <label for="confirmpassword">Confirm your password:</label>
+				<input id="confirmpassword" type="password" name="confirmpassword" required="" />
+				<input type="submit" value="Confirm">
+			</form>
 			<div class="sidebar-container">
 				Already have an account?<br/>
                                 <a href="/login.php">Log in</a>

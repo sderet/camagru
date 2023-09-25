@@ -18,14 +18,14 @@
 		<?php
 			require_once "config.php";
 
-			$result = $mysqli->query('USE MYSQL_DATABASE');
-			if ($result == false) {
-				echo "Failed to use a database";
-			}
-			else {
-				echo "USE MYSQL_DATABASE works!";
-			}
-			$result = $mysqli->query('CREATE TABLE users (userID int, username varchar(40), salt varchar(10), password varchar(255))');
+			//$result = $mysqli->query('USE MYSQL_DATABASE');
+			//if ($result == false) {
+			//	echo "Failed to use a database";
+			//}
+			//else {
+			//	echo "USE MYSQL_DATABASE works!";
+			//}
+			$result = $mysqli->query('CREATE TABLE users (userID int, username varchar(40), salt varchar(10), password varchar(255), confirmed_mail boolean)');
 			if ($result == false) {
 				echo "Failed to create a table";
 			}

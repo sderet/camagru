@@ -1,3 +1,10 @@
+<?php
+	require_once "config.php";
+        //https://www.php.net/manual/en/mysqli.quickstart.prepared-statements.php
+        //https://www.tutorialrepublic.com/php-tutorial/php-mysql-login-system.php
+        //https://www.codexworld.com/store-retrieve-image-from-database-mysql-php/
+?>
+
 <!DOCTYPE html>
 <html>
 	<head>
@@ -15,21 +22,17 @@
 			<h1 class="title">
 				CAMAGRU!
 			</h1>
-                <?php
-                        //https://www.php.net/manual/en/mysqli.quickstart.prepared-statements.php
-                        //https://www.tutorialrepublic.com/php-tutorial/php-mysql-login-system.php
-                        //https://www.codexworld.com/store-retrieve-image-from-database-mysql-php/
-                ?>
 
 		</header>
 
 		<div class="body-container">
-			<div class="main-content-container">
-                                Username:
-				<input> </input>
-                                Password:
-				<input> </input>
-			</div>
+			<form action="login.php" method="post" class="main-content-container">
+                               	<label for="username">Username:</label>
+				<input id="username" type="text" name="username" />
+                                <label for="password">Password:</label>
+				<input id="password" type="password" name="username" />
+				<input type="submit" value="Confirm">
+			</form>
 			<div class="sidebar-container">
 				No account?<br/>
                                 <a href="/signin.php">Create an account</a>

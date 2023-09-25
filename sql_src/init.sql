@@ -4,6 +4,7 @@ CREATE TABLE IF NOT EXISTS users (
         salt VARCHAR(10),
         password VARCHAR(255) NOT NULL,
         mail VARCHAR(255) NOT NULL UNIQUE,
+        confirmed_mail BOOLEAN NOT NULL,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
