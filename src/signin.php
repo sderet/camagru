@@ -8,40 +8,57 @@
 	$error_text = "";
 
 	if($_SERVER["REQUEST_METHOD"] == "POST"){
-	        if ( !isset($_POST['username'], $_POST['mail'], $_POST['password'], $_POST['confirmpassword']) ) {
-	        	// Could not get the data that should have been sent.
-			$error_text = 'All fields are required.';
-	        	exit;
-	        }
-
 		$username = trim($_POST['username']);
-		$mail = $_POST['mail'];
-		$password = $_POST['password'];
+		$mail = trim($_POST['mail']);
+		$password = trim($_POST['password']);
+		$confirmpassword = trim($_POST['confirmpassword']);
 
-	        // Find if there are any users with this username or mail
-	        $stmt = $mysqli->prepare("SELECT id FROM users WHERE username = ? OR mail = ?");
-	            
-	        $stmt->bind_param("ss", $_POST['username'], $_POST['mail']);
+		//echo $username;
+		//echo $mail;
+		//echo $password;
+		//echo $confirmpassword;
 
-	        $stmt->store_result();
+		// Check if all fields are set properly
+	        if ( !isset($_POST['username'], $_POST['mail'], $_POST['password'], $_POST['confirmpassword']) ||
+				empty($username) || empty($mail) || empty($password) || empty($confirmpassword))
+			$error_text .= "All fields are required.<br>";
 
-		if (empty($_POST['username']) || empty($_POST['mail']) || empty($_POST['password'] || empty($_POST['confirmpassword']))) {
-			$username = "wowie!";
-		}
-		else {
-			$error_text = 'All fields are required.';
-	        	exit;
-		}
-		if ($stmt->num_rows == 0) {
-			//header('Location: login.php');
-			//$username = "this works methinks";
-		}
-		else {
-			$error_text = 'User already exists with this username or email address. Please use a different username or email address!';
-	        	exit;
-		}
+		// Regex to check username
+		if(!preg_match('/^[a-zA-Z0-9_]+$/', $username))
+			$error_text .= "Username can only contain letters, numbers, underscores and dots.<br>";
 
-	        $stmt->close();
+		if (!filter_var($mail, FILTER_VALIDATE_EMAIL))
+			$error_text .= "Email address is invalid.<br>";
+
+		if (strlen($password) < 8)
+			$error_text .= "Password should be at least 8 characters long.<br>";
+
+		if ($password != $confirmpassword)
+			$error_text .= "Password doesn't match with your confirmation password.<br>";
+
+		if (!$error_text) {
+			// Find if any users with this username or mail exists already
+			$stmt = $mysqli->prepare("SELECT id FROM users WHERE username = ? OR mail = ?");
+			$stmt->bind_param("ss", $username, $mail);
+			$stmt->store_result();
+
+			if ($stmt->num_rows > 0) {
+				$stmt->close();
+				$error_text .= "An user already exists with this username or email address. Please use a different username or email address.<br>";
+			}
+			else {
+				$stmt->close();
+				
+				// THIS IS EXPERIMENTAL AND HAS NOT BEEN TESTED YET BTW
+				//$hashed_password = password_hash($password);
+
+				//$stmt = $mysqli->prepare("INSERT INTO users (username, mail, password, confirmed_mail) VALUES (?, ?, ?)");
+				//$stmt->bind_param("sss", $username, $mail, $hashed_password);
+				//$stmt->store_result();
+
+				header("Location: login.php");
+			}
+		}
 	}
 ?>
 
@@ -69,9 +86,9 @@
                                	<label for="username">Username:</label>
 				<input id="username" type="text" name="username" required="" value="<?php echo $username; ?>" />
                                 <label for="mail">Email address:</label>
-				<input id="mail" type="mail" name="mail" required="" />
+				<input id="mail" type="mail" name="mail" required=""  value="<?php echo $mail; ?>" />
                                 <label for="password">Password:</label>
-				<input id="password" type="password" name="password" required="" />
+				<input id="password" type="password" name="password" required=""  value="<?php echo $password; ?>" />
                                 <label for="confirmpassword">Confirm your password:</label>
 				<input id="confirmpassword" type="password" name="confirmpassword" required="" />
 

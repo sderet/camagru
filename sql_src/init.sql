@@ -1,10 +1,9 @@
 CREATE TABLE IF NOT EXISTS users (
         id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
         username VARCHAR(40) NOT NULL UNIQUE,
-        salt VARCHAR(10),
         password VARCHAR(255) NOT NULL,
         mail VARCHAR(255) NOT NULL UNIQUE,
-        confirmed_mail BOOLEAN NOT NULL,
+        confirmed_mail BOOLEAN NOT NULL DEFAULT 0,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
