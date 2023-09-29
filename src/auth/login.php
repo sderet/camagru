@@ -1,5 +1,5 @@
 <?php
-	require_once "config.php";
+	require_once "../config.php";
         //https://www.php.net/manual/en/mysqli.quickstart.prepared-statements.php
         //https://www.tutorialrepublic.com/php-tutorial/php-mysql-login-system.php
         //https://www.codexworld.com/store-retrieve-image-from-database-mysql-php/
@@ -18,12 +18,7 @@
 
 
 	<body>
-		<header>
-			<h1 class="title">
-				CAMAGRU!
-			</h1>
-
-		</header>
+		<?php include(ROOT_PATH . "/templates/header.php"); ?>
 
 		<div class="body-container">
 			<form action="login.php" method="post" class="main-content-container">
@@ -40,15 +35,7 @@
 			</div>
 		</div>
 
-		<footer>
-			<div>
-				This website was made by Sacha DERET using primitive web tools.
-				Do not redistribute content from this website without authorization.
-			</div>
-			<div>
-				©Sachadow 2023
-			</div>
-		</footer>
+		<?php include(ROOT_PATH . "/templates/footer.php"); ?>
 
 		<script src="./login.js" async defer></script>
 	</body>

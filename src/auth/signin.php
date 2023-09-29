@@ -1,5 +1,5 @@
 <?php
-	require_once "config.php";
+	require_once "../config.php";
 
 	$username = "";
 	$password = "";
@@ -64,7 +64,7 @@
 				}
 				$stmt->bind_param("sss", $username, $mail, $hashed_password);
 				if ($stmt->execute())
-					header("Location: confirm_mail_step1.html");
+					header("Location: confirm_mail_step1.php");
 				else {
 					$error_text = "Something went wrong. Please try again later!<br>";
 					$error_text .= $stmt->error;
@@ -77,21 +77,12 @@
 <!DOCTYPE html>
 <html>
 	<head>
-		<meta charset="utf-8">
-		<meta http-equiv="X-UA-Compatible" content="IE=edge">
-		<title>Camagru!</title>
-		<meta name="description" content="Make and share images!">
-		<meta name="viewport" content="width=device-width, initial-scale=1">
-		<link rel="stylesheet" href="./style.css">
+		<?php include(ROOT_PATH . "/templates/head.php"); ?>
 	</head>
 
 
 	<body>
-		<header>
-			<h1 class="title">
-				CAMAGRU!
-			</h1>
-		</header>
+		<?php include(ROOT_PATH . "/templates/header.php"); ?>
 
 		<div class="body-container">
 			<form action="signin.php" method="post" class="main-content-container login-form">
@@ -117,15 +108,7 @@
 			</div>
 		</div>
 
-		<footer>
-			<div>
-				This website was made by Sacha DERET using primitive web tools.
-				Do not redistribute content from this website without authorization.
-			</div>
-			<div>
-				©Sachadow 2023
-			</div>
-		</footer>
+		<?php include(ROOT_PATH . "/templates/footer.php"); ?>
 
 		<script src="./signin.js" async defer></script>
 	</body>
