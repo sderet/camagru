@@ -40,23 +40,35 @@
 			// Find if any users with this username or mail exists already
 			$stmt = $mysqli->prepare("SELECT id FROM users WHERE username = ? OR mail = ?");
 			$stmt->bind_param("ss", $username, $mail);
+			if ($stmt->execute() == false) {
+				$error_text = "Something went wrong. Please try again later!<br>";
+				$error_text .= $stmt->error;
+				die();
+			}
 			$stmt->store_result();
 
-			if ($stmt->num_rows > 0) {
-				$stmt->close();
+			if ($stmt->num_rows > 0)
 				$error_text .= "An user already exists with this username or email address. Please use a different username or email address.<br>";
-			}
-			else {
-				$stmt->close();
-				
-				// THIS IS EXPERIMENTAL AND HAS NOT BEEN TESTED YET BTW
-				//$hashed_password = password_hash($password);
+			$stmt->close();
+			
+			if (!$error_text) {
+				// Hash the password
+				$hashed_password = password_hash($password, PASSWORD_DEFAULT);
 
-				//$stmt = $mysqli->prepare("INSERT INTO users (username, mail, password, confirmed_mail) VALUES (?, ?, ?)");
-				//$stmt->bind_param("sss", $username, $mail, $hashed_password);
-				//$stmt->store_result();
-
-				header("Location: login.php");
+				// Add the new user in the database
+				$stmt = $mysqli->prepare("INSERT INTO users (username, mail, password, confirmed_mail) VALUES (?, ?, ?, 0)");
+				if ($stmt == false) {
+					$error_text = "Something went wrong. Please try again later!<br>";
+					$error_text .= $stmt->error;
+					die();
+				}
+				$stmt->bind_param("sss", $username, $mail, $hashed_password);
+				if ($stmt->execute())
+					header("Location: confirm_mail_step1.html");
+				else {
+					$error_text = "Something went wrong. Please try again later!<br>";
+					$error_text .= $stmt->error;
+				}
 			}
 		}
 	}
