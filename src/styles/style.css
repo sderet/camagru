@@ -6,6 +6,7 @@ body {
 	min-height:100vh;
 	display:flex;
 	flex-direction: column;
+	color: white;
 }
 
 .body-container {
@@ -18,7 +19,7 @@ body {
 	padding-bottom: 15px;
 	padding-left: 10px;
 
-	background-color: rgb(222, 140, 154);
+	background-color: #1b1919;
 
 	margin: 10px;
 
@@ -35,7 +36,7 @@ body {
 }
 
 .error-text {
-	color: red;
+	color: rgb(252, 99, 99);
 }
 
 .main-content-container * {
@@ -44,9 +45,6 @@ body {
 
 .video {
 	border-radius: 10px;
-	border-width: 3px;
-	border-color: blueviolet;
-	border-style: solid;
 }
 
 .sidebar-container {
@@ -54,7 +52,7 @@ body {
 	padding-bottom: 15px;
 	padding-left: 10px;
 
-	background-color: pink;
+	background-color: #1b1919;
 
 	margin: 10px;
 
@@ -77,7 +75,7 @@ body {
 
 
 header {
-	background-color: #CCCCCC;
+	background-color: #1b1919;
 	display: flex;
 	justify-content: center;
 	padding: 15px;
@@ -87,14 +85,14 @@ header {
 }
 
 footer {
-	background-color: #DDDDDD;
+	background-color: #1b1919;
 	display: flex;
 	align-items: center;
 	padding: 15px;
 	flex-direction: column;
 	margin: 10px;
 
-	color: #777777;
+	color: #acacac;
 	font-size: small;
 
 	border-radius: 10px;

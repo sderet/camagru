@@ -12,4 +12,11 @@
         if ($mysqli->connect_error) {
                 die("Connection failed: " . $mysqli->connect_error);
         }
+
+        function logout() {
+                session_unset();
+                session_destroy();
+                header("location: /");
+                exit;
+        }
 ?>

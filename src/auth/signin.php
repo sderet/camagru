@@ -53,7 +53,7 @@
 			
 			if (!$error_text) {
 				// Hash the password
-				$hashed_password = password_hash($password, PASSWORD_DEFAULT);
+				$hashed_password = password_hash($password, PASSWORD_BCRYPT);
 
 				// Add the new user in the database
 				$stmt = $mysqli->prepare("INSERT INTO users (username, mail, password, confirmed_mail) VALUES (?, ?, ?, 0)");
@@ -63,8 +63,9 @@
 					die();
 				}
 				$stmt->bind_param("sss", $username, $mail, $hashed_password);
-				if ($stmt->execute())
+				if ($stmt->execute()) {
 					header("Location: confirm_mail_step1.php");
+				}
 				else {
 					$error_text = "Something went wrong. Please try again later!<br>";
 					$error_text .= $stmt->error;
@@ -82,10 +83,12 @@
 
 
 	<body>
-		<?php include(ROOT_PATH . "/templates/header.php"); ?>
+		<header>
+			<?php include(ROOT_PATH . "/templates/header.php"); ?>
+		</header>
 
 		<div class="body-container">
-			<form action="signin.php" method="post" class="main-content-container login-form">
+			<form action="signin.php" method="post" class="main-content-container">
                                	<label for="username">Username:</label>
 				<input id="username" type="text" name="username" required="" value="<?php echo $username; ?>" />
                                 <label for="mail">Email address:</label>
@@ -103,7 +106,7 @@
 			</form>
 			<div class="sidebar-container">
 				Already have an account?<br/>
-                                <a href="/login.php">Log in</a>
+                                <a href="/auth/login.php">Log in</a>
 
 			</div>
 		</div>
