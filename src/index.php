@@ -1,5 +1,6 @@
 <?php
 	require_once "config.php";
+	require_once "helpers/setters.php";
 	session_start();
  
 	// Redirect if not logged in
@@ -11,6 +12,12 @@
 		exit;
 	}
 
+	if($_SERVER["REQUEST_METHOD"] == "POST"){
+		$imageCreated = create_post_with_image($_SESSION["username"], $_POST['imageFromCanvas'], $mysqli);
+		if ($imageCreated) {
+			header("Location: userimg/". $imageCreated);
+		}
+	}
 ?>
 
 <!DOCTYPE html>
@@ -24,17 +31,6 @@
 		<header>
 			<?php include(ROOT_PATH . "/templates/header.php"); ?>
 		</header>
-		<?php
-			require_once "config.php";
-			require_once "helpers/setters.php";
-			
-			if($_SERVER["REQUEST_METHOD"] == "POST"){
-				$imageCreated = create_post_with_image($_SESSION["username"], $_POST['imageFromCanvas']);
-				if ($imageCreated) {
-					header("Location: ". $imageCreated);
-				}
-			}
-		?>
 		</header>
 
 		<div class="body-container">

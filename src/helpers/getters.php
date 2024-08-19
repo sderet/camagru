@@ -1,7 +1,7 @@
-<?php 
+<?php
         require_once("config.php");
 
-        function get_user_info_from_name($username)
+        function get_user_info_from_name($username, $mysqli)
         {
                 $id = '';
                 $mail = '';

@@ -1,4 +1,5 @@
 <?php
+        require_once("auth/logout.php");
         define('ROOT_PATH', dirname(__FILE__));
 
         //These are the defined authentication environment in the db service
@@ -11,12 +12,5 @@
         $mysqli = new mysqli($server, $user, $pass, $database);
         if ($mysqli->connect_error) {
                 die("Connection failed: " . $mysqli->connect_error);
-        }
-
-        function logout() {
-                session_unset();
-                session_destroy();
-                header("location: /");
-                exit;
         }
 ?>
