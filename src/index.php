@@ -1,5 +1,16 @@
 <?php
-	require_once "./config.php";
+	require_once "config.php";
+	session_start();
+ 
+	// Redirect if not logged in
+	if (!isset($_SESSION["logged"]) || $_SESSION["logged"] !== true){
+		// Destroy the session if they aren't already logged in, so we can start a session anew later
+		session_unset();
+		session_destroy();
+		header("location: /auth/login.php");
+		exit;
+	}
+
 ?>
 
 <!DOCTYPE html>
@@ -15,27 +26,27 @@
 		</header>
 		<?php
 			require_once "config.php";
-
-			$result = $mysqli->query('USE MYSQL_DATABASE');
-			if ($result == false) {
-				echo "Failed to use a database";
+			require_once "helpers/setters.php";
+			
+			if($_SERVER["REQUEST_METHOD"] == "POST"){
+				$imageCreated = create_post_with_image($_SESSION["username"], $_POST['imageFromCanvas']);
+				if ($imageCreated) {
+					header("Location: ". $imageCreated);
+				}
 			}
-			else {
-				echo "USE MYSQL_DATABASE works!";
-			}
-			$result = $mysqli->query('CREATE TABLE users (id int, userID int, username varchar(40), salt varchar(10), password varchar(255), confirmed_mail boolean)');
-			if ($result == false) {
-				echo "Failed to create a table";
-			}
-			var_dump($result);
 		?>
 		</header>
 
 		<div class="body-container">
 			<div class="main-content-container">
 				<button id="pause" onclick="pauseWebcam()" disabled></button>
+				<button id="save" onClick="setImageFromCanvas()">Save</button>
 
 				<video class="video" id="webcam" autoplay="true"></video>
+				<form action="index.php" method="post">
+					<input style="display: none;" id="imageFromCanvas" type="text" name="imageFromCanvas" required="" />
+					<input type="submit" value="Sauvegarder">
+				</form>
 
 				<!-- <button onclick="capture()">capture</button> -->
 				<!-- <button onclick="drawImage('./img/But_aserua1.webp')">draw image</button> -->

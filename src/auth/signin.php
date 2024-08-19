@@ -1,5 +1,5 @@
 <?php
-	require_once "../config.php";
+	require_once "config.php";
 
 	$username = "";
 	$password = "";
@@ -12,11 +12,6 @@
 		$mail = trim($_POST['mail']);
 		$password = trim($_POST['password']);
 		$confirmpassword = trim($_POST['confirmpassword']);
-
-		//echo $username;
-		//echo $mail;
-		//echo $password;
-		//echo $confirmpassword;
 
 		// Check if all fields are set properly
 	        if ( !isset($_POST['username'], $_POST['mail'], $_POST['password'], $_POST['confirmpassword']) ||

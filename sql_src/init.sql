@@ -12,15 +12,16 @@ CREATE TABLE IF NOT EXISTS users (
 );
 
 CREATE TABLE IF NOT EXISTS posts (
-        id INT,
-        posterID INT,
+        id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+        userID INT,
+        image VARCHAR(255),
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         content VARCHAR(255)
 );
 
 CREATE TABLE IF NOT EXISTS comments (
-        id INT,
-        posterID INT,
+        id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
+        userID INT,
         postID INT,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         content VARCHAR(1000)

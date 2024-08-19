@@ -11,7 +11,7 @@
 	session_unset();
 	session_destroy();
 
-	require_once "../config.php";
+	require_once "config.php";
 
 	$id = "";
 	$username = "";
