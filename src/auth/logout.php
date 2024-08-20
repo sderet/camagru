@@ -1,8 +1,6 @@
 <?php
-    function logout() {
-        session_unset();
-        session_destroy();
-        header("location: /");
-        exit;
-    }
+    session_unset();
+    session_destroy();
+    header("location: /auth/login");
+    exit;
 ?>

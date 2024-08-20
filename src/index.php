@@ -1,21 +1,14 @@
 <?php
 	require_once "config.php";
-	require_once "helpers/setters.php";
+	require_once ROOT_PATH . "/helpers/setters.php";
 	session_start();
  
-	// Redirect if not logged in
-	if (!isset($_SESSION["logged"]) || $_SESSION["logged"] !== true){
-		// Destroy the session if they aren't already logged in, so we can start a session anew later
-		session_unset();
-		session_destroy();
-		header("location: /auth/login.php");
-		exit;
-	}
+	require "auth/is_logged.php";
 
 	if($_SERVER["REQUEST_METHOD"] == "POST"){
-		$imageCreated = create_post_with_image($_SESSION["username"], $_POST['imageFromCanvas'], $mysqli);
-		if ($imageCreated) {
-			header("Location: userimg/". $imageCreated);
+		$postid = create_post_with_image($_SESSION["username"], $_POST['imageFromCanvas'], $mysqli);
+		if ($postid) {
+			header("Location: post/". $postid);
 		}
 	}
 ?>
@@ -31,21 +24,16 @@
 		<header>
 			<?php include(ROOT_PATH . "/templates/header.php"); ?>
 		</header>
-		</header>
 
 		<div class="body-container">
 			<div class="main-content-container">
 				<button id="pause" onclick="pauseWebcam()" disabled></button>
-				<button id="save" onClick="setImageFromCanvas()">Save</button>
-
-				<video class="video" id="webcam" autoplay="true"></video>
 				<form action="index.php" method="post">
 					<input style="display: none;" id="imageFromCanvas" type="text" name="imageFromCanvas" required="" />
-					<input type="submit" value="Sauvegarder">
+					<input type="submit" onSubmit="setImageFromCanvas()" value="Sauvegarder">
 				</form>
 
-				<!-- <button onclick="capture()">capture</button> -->
-				<!-- <button onclick="drawImage('./img/But_aserua1.webp')">draw image</button> -->
+				<video class="video" id="webcam" autoplay="true"></video>
 
 				<canvas id="canvas" class="video"></canvas>
 			</div>

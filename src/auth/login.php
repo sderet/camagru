@@ -1,4 +1,6 @@
 <?php
+	require_once "../config.php";
+
 	session_start();
  
 	// Redirect if logged in
@@ -10,8 +12,6 @@
 	// Destroy the session if it isn't already logged in, so we can start a session anew later
 	session_unset();
 	session_destroy();
-
-	require_once "../config.php";
 
 	$id = "";
 	$username = "";

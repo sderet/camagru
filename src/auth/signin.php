@@ -59,7 +59,7 @@
 				}
 				$stmt->bind_param("sss", $username, $mail, $hashed_password);
 				if ($stmt->execute()) {
-					header("Location: confirm_mail_step1.php");
+					header("Location: confirm_mail_step1");
 				}
 				else {
 					$error_text = "Something went wrong. Please try again later!<br>";

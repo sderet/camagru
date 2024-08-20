@@ -70,8 +70,9 @@ function capture() {
 	canvas.width = video.videoWidth;
 	canvas.height = video.videoHeight;
 	canvasctx.drawImage(video, 0, 0, video.videoWidth, video.videoHeight);
-	console.log("drew canvas")
 	canvas.style.display = "block";
+
+	setImageFromCanvas();
 }
 
 function flushcanvas() {
@@ -85,20 +86,20 @@ function drawImage(imageSrc) {
 	image.src = imageSrc;
 	image.onload = () => {
 		canvasctx.drawImage(image, 0, 0);
-		console.log('drew battler!')
 	}
 }
 
 function drawImageToPos(e) {
 	// these are about half the size of the image in X and Y
+	// needs to be replaced by a specific halving of image size when this is actually gonna be happening
 	let posX = e.pageX - canvas.offsetLeft - 170;
 	let posY = e.pageY - canvas.offsetTop - 240;
 	let image = new Image();
 	image.src = './But_aserua1.webp';
 	image.onload = () => {
 		canvasctx.drawImage(image, posX, posY);
-		console.log('drew battler in a specific position!')
 	}
+	setImageFromCanvas();
 }
 
 function saveCurrentCanvas(e) {
@@ -107,7 +108,6 @@ function saveCurrentCanvas(e) {
 	let height = canvas.height;
 
 	canvasBuffer = canvasctx.getImageData(0, 0, width, height);
-	console.log("saved canvas")
 }
 
 function drawTempPosition(e) {
@@ -120,14 +120,12 @@ function drawTempPosition(e) {
 	image.onload = () => {
 		canvasctx.putImageData(canvasBuffer, 0, 0);
 		canvasctx.drawImage(image, posX, posY);
-		console.log('drew battler quickly!')
 	}
 }
 
 function restoreCanvas(e) {
 	e.preventDefault();
 	canvasctx.putImageData(canvasBuffer, 0, 0);
-	console.log("restored canvas!");
 }
 
 function selectSticker(e) {
