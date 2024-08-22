@@ -28,10 +28,11 @@
 		<div class="body-container">
 			<div class="main-content-container">
 				<button id="pause" onclick="pauseWebcam()" disabled></button>
-				<form action="index.php" method="post">
+				<form style="display: none" action="index.php" method="post">
 					<input style="display: none;" id="imageFromCanvas" type="text" name="imageFromCanvas" required="" />
 					<input type="submit" onSubmit="setImageFromCanvas()" value="Sauvegarder">
 				</form>
+				<button id="" onclick="sendImageToBack()">Sauvegarder</button>
 
 				<video class="video" id="webcam" autoplay="true"></video>
 

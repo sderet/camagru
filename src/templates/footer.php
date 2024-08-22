@@ -1,6 +1,6 @@
 <footer>
 	<div>
-		This website was made by Sacha DERET using primitive web tools.
+		This website was made by Sacha DERET entirely in php.
 		Do not redistribute content from this website without authorization.
 	</div>
 	<div>

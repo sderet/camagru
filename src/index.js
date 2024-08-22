@@ -12,6 +12,23 @@ let dragged_image_offsetX = 0
 let dragged_image_offsetY = 0
 
 
+// Format:
+// [
+//	image: dataURL string,
+//	stickers:
+//	[
+//		{
+//			name: string,
+//			posX: int,
+//			posY: int
+//		}
+//	]
+// ]
+let imageAndStickers = {
+	image: "",
+	stickers: []
+};
+
 canvas.width = 0;
 canvas.height= 0;
 canvas.style.display = "none";
@@ -24,6 +41,52 @@ pauseButton.textContent = "Pause";
 
 let canvasBuffer = null;
 
+
+function sendImageToBack() {
+	fetch("api/createPost.php", {
+		method: "POST",
+		body: JSON.stringify(imageAndStickers),
+		headers: {
+			"Content-Type": "application/json; charset=UTF-8"
+	}
+	})
+	.then((response) => {
+		if (response.status >= 200 && response.status < 300) {
+			return response.text()
+		}
+		throw new Error(response.statusText)
+	})
+	.then((data) => {
+		console.log(data)
+		console.log(JSON.parse(data));
+	})
+}
+
+function setImageFromCanvas () {
+	let dataURL = canvas.toDataURL("image/png");
+	imageAndStickers.image = dataURL;
+	console.log(dataURL);
+}
+
+function saveStickerToPos(e) {
+	e.preventDefault();
+
+	let posX = e.pageX - canvas.offsetLeft - dragged_image_offsetX;
+	let posY = e.pageY - canvas.offsetTop - dragged_image_offsetY;
+
+	let split_image_name = dragged_image.split('/')
+	
+	console.log(split_image_name[split_image_name.length - 1])
+
+	imageAndStickers["stickers"].push({
+		name: split_image_name[split_image_name.length - 1],
+		posX: posX,
+		posY: posY
+	})
+}
+
+
+
 if (navigator.mediaDevices.getUserMedia) {
   navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } })
     .then(function (stream) {
@@ -33,12 +96,6 @@ if (navigator.mediaDevices.getUserMedia) {
     .catch(function (error) {
       console.log("An error occured:", error);
     });
-}
-
-function setImageFromCanvas () {
-	let dataURL = canvas.toDataURL("image/png");
-	imageFromCanvas.value = dataURL;
-	console.log(dataURL);
 }
 
 function pauseWebcam () {
@@ -81,33 +138,20 @@ function flushcanvas() {
 	canvas.style.display = "none";
 }
 
-function drawImage(imageSrc) {
-	let image = new Image();
-	image.src = imageSrc;
-	image.onload = () => {
-		canvasctx.drawImage(image, 0, 0);
-	}
-}
-
-function drawImageToPos(e) {
-	// these are about half the size of the image in X and Y
-	// needs to be replaced by a specific halving of image size when this is actually gonna be happening
-	let posX = e.pageX - canvas.offsetLeft - 170;
-	let posY = e.pageY - canvas.offsetTop - 240;
-	let image = new Image();
-	image.src = './But_aserua1.webp';
-	image.onload = () => {
-		canvasctx.drawImage(image, posX, posY);
-	}
-	setImageFromCanvas();
-}
-
 function saveCurrentCanvas(e) {
 	e.preventDefault();
 	let width = canvas.width;
 	let height = canvas.height;
 
 	canvasBuffer = canvasctx.getImageData(0, 0, width, height);
+}
+
+function drawImage(imageSrc) {
+	let image = new Image();
+	image.src = imageSrc;
+	image.onload = () => {
+		canvasctx.drawImage(image, 0, 0);
+	}
 }
 
 function drawTempPosition(e) {
@@ -146,4 +190,4 @@ canvas.addEventListener("dragover", (event) => { drawTempPosition(event) });
 
 canvas.addEventListener("dragleave", (event) => { restoreCanvas(event) });
 
-canvas.addEventListener('drop', drawImageToPos, false);
+canvas.addEventListener('drop', (event) => { saveStickerToPos(event) });
