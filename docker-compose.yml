@@ -15,6 +15,7 @@ services:
       - "8082:3306"
     volumes:
       - dbdata:/var/lib/mysql
+      - imgdata:/var/www/html/userimg
   web:
     container_name: camagru-php
     image: camagru:php_img
@@ -26,3 +27,4 @@ services:
       - db
 volumes:
   dbdata:
+  imgdata:

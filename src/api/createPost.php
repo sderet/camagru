@@ -19,21 +19,23 @@
         $decodedImage = base64_decode($encodedImage);
 
         $imageFile = imagecreatefromstring($decodedImage);
+        $imageWidth = imagesx($imageFile);
+        $imageHeight = imagesy($imageFile);
+
+        imagealphablending($imageFile, true);
+        imagesavealpha($imageFile, true);
+
 
         foreach($stickers as $sticker) {
                 $stickerImage = imagecreatefromstring(file_get_contents(ROOT_PATH . "/img/" . $sticker->name));
 
-                list($sizeX, $sizeY) = getimagesize(ROOT_PATH . "/img/" . $sticker->name);
-
-                if (imagecopymerge(
+                if (imagecopy(
                         $imageFile,
                         $stickerImage,
+                        $sticker->posX, $sticker->posY,
                         0, 0,
-                        $sticker->posX,
-                        $sticker->posY,
-                        $sizeX,
-                        $sizeY,
-                        100
+                        $sticker->width,
+                        $sticker->height
                 ) == false) {
                         echo json_encode(['error'=>"imagecopymerge failed"]);
                         exit();
@@ -42,7 +44,7 @@
 
 	$postid = create_post_with_image($_SESSION["username"], $imageFile, $mysqli);
 	if ($postid) {
-                echo json_encode([$image_and_stickers, $postid]);
+                echo json_encode(['start'=>$image_and_stickers, 'post'=>$postid]);
 		//header("Location: /post/". $postid);
         }
 

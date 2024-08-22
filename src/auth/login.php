@@ -54,9 +54,6 @@
 		}
 		$stmt->close();
 	}
-        //https://www.php.net/manual/en/mysqli.quickstart.prepared-statements.php
-        //https://www.tutorialrepublic.com/php-tutorial/php-mysql-login-system.php
-        //https://www.codexworld.com/store-retrieve-image-from-database-mysql-php/
 ?>
 
 <!DOCTYPE html>

@@ -1,5 +1,3 @@
-//https://stackoverflow.com/questions/3876299/merging-two-images-with-php
-
 let video = document.querySelector("#webcam");
 
 let pauseButton = document.querySelector("#pause");
@@ -7,9 +5,12 @@ let pauseButton = document.querySelector("#pause");
 let canvas = document.getElementById("canvas");
 let imageFromCanvas = document.getElementById("imageFromCanvas");
 
-let dragged_image = "./img/leosword.png"
+let dragged_image = ""
 let dragged_image_offsetX = 0
 let dragged_image_offsetY = 0
+
+let dragged_image_width = 0
+let dragged_image_height = 0
 
 
 // Format:
@@ -33,7 +34,7 @@ canvas.width = 0;
 canvas.height= 0;
 canvas.style.display = "none";
 
-let canvasctx = canvas.getContext("2d");
+let canvasctx = canvas.getContext("2d", { willReadFrequently: true });
 
 let isPaused = false;
 pauseButton.disabled = true;
@@ -57,15 +58,14 @@ function sendImageToBack() {
 		throw new Error(response.statusText)
 	})
 	.then((data) => {
-		console.log(data)
-		console.log(JSON.parse(data));
+		data = JSON.parse(data);
+		location.href = "/post/" + data["post"];
 	})
 }
 
 function setImageFromCanvas () {
 	let dataURL = canvas.toDataURL("image/png");
 	imageAndStickers.image = dataURL;
-	console.log(dataURL);
 }
 
 function saveStickerToPos(e) {
@@ -75,13 +75,13 @@ function saveStickerToPos(e) {
 	let posY = e.pageY - canvas.offsetTop - dragged_image_offsetY;
 
 	let split_image_name = dragged_image.split('/')
-	
-	console.log(split_image_name[split_image_name.length - 1])
 
 	imageAndStickers["stickers"].push({
 		name: split_image_name[split_image_name.length - 1],
 		posX: posX,
-		posY: posY
+		posY: posY,
+		width: dragged_image_width,
+		height: dragged_image_height
 	})
 }
 
@@ -110,6 +110,7 @@ function pauseWebcam () {
 		video.play();
 		video.style.display = "block";
 		flushcanvas();
+		imageAndStickers["stickers"] = [];
 	}
 }
 
@@ -176,6 +177,8 @@ function selectSticker(e) {
 	dragged_image = this.src
 	dragged_image_offsetX = this.naturalWidth / 2
 	dragged_image_offsetY = this.naturalHeight / 2
+	dragged_image_width = this.naturalWidth
+	dragged_image_height = this.naturalHeight
 }
 
 let items = document.querySelectorAll('.sticker');
