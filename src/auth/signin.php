@@ -1,5 +1,6 @@
 <?php
 	require_once "../config.php";
+	require_once ROOT_PATH . "/api/mail.php";
 
 	$username = "";
 	$password = "";
@@ -50,16 +51,20 @@
 				// Hash the password
 				$hashed_password = password_hash($password, PASSWORD_BCRYPT);
 
+				$mail_confirm_id = uniqid("", true);
+
 				// Add the new user in the database
-				$stmt = $mysqli->prepare("INSERT INTO users (username, mail, password, confirmed_mail) VALUES (?, ?, ?, 0)");
+				$stmt = $mysqli->prepare("INSERT INTO users (username, mail, password, confirmed_mail, mail_confirm_id) VALUES (?, ?, ?, 0, ?)");
 				if ($stmt == false) {
 					$error_text = "Something went wrong. Please try again later!<br>";
 					$error_text .= $stmt->error;
 					die();
 				}
-				$stmt->bind_param("sss", $username, $mail, $hashed_password);
+				$stmt->bind_param("ssss", $username, $mail, $hashed_password, $mail_confirm_id);
 				if ($stmt->execute()) {
-					header("Location: confirm_mail_step1");
+					//sendConfirmationMail($mail, $mail_confirm_id);
+					echo "mail confirm id: " . $mail_confirm_id;
+					//header("Location: confirm_mail");
 				}
 				else {
 					$error_text = "Something went wrong. Please try again later!<br>";

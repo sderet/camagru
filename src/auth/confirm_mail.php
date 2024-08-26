@@ -10,7 +10,9 @@
 
 
 	<body>
-		<?php include(ROOT_PATH . "/templates/header.php"); ?>
+                <header>
+		        <?php include(ROOT_PATH . "/templates/header.php"); ?>
+                </header>
 
 		<div class="body-container">
 			<div class="main-content-container">
@@ -18,7 +20,7 @@
 			</div>
 			<div class="sidebar-container">
 				Already confirmed your email address?<br/>
-                                <a href="/auth/login.php">Log in</a>
+                                <a href="/auth/login">Log in</a>
 			</div>
 		</div>
 

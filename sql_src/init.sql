@@ -8,6 +8,7 @@ CREATE TABLE IF NOT EXISTS users (
         password VARCHAR(255) NOT NULL,
         mail VARCHAR(255) NOT NULL UNIQUE,
         confirmed_mail BOOLEAN NOT NULL DEFAULT 0,
+        mail_confirm_id VARCHAR(32) NOT NULL UNIQUE,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
