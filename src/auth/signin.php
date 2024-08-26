@@ -62,9 +62,8 @@
 				}
 				$stmt->bind_param("ssss", $username, $mail, $hashed_password, $mail_confirm_id);
 				if ($stmt->execute()) {
-					//sendConfirmationMail($mail, $mail_confirm_id);
-					echo "mail confirm id: " . $mail_confirm_id;
-					//header("Location: confirm_mail");
+					sendConfirmationMail($mail, $mail_confirm_id);
+					header("Location: confirm_mail");
 				}
 				else {
 					$error_text = "Something went wrong. Please try again later!<br>";
