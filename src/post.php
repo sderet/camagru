@@ -52,10 +52,20 @@
 					Comments
 				</div>
 				<div class="comments">
-					<form action="/post/<?php echo $_GET['postid']; ?>" method="post" class="new_comment">
-						<input id="comment_content" type="text" name="comment_content" required="true"/>
-						<input type="submit" value="Send comment">
-					</form>
+					<?php if(isset($_SESSION["logged"]) && $_SESSION["logged"] == true) : ?>
+						<form action="/post/<?php echo $_GET['postid']; ?>" method="post" class="new_comment">
+							<textarea
+									class="comment_input"
+									id="comment_content"
+									type="text"
+									name="comment_content"
+									required="true"
+									placeholder="Write your comment here!"></textarea>
+							<input type="submit" value="Comment">
+						</form>
+					<?php else : ?>
+						<a href="/auth/login">Log in</a> to post your own comment.
+					<?php endif; ?>
 					<?php 
 						$comments = get_comments_from_post($_GET['postid'], $mysqli);
 
@@ -65,7 +75,7 @@
 							}
 						}
 						else {
-							echo "There are no comments here. Be the first to comment!";
+							echo "There are no comments here. Be the first!";
 						}
 					?>
 				</div>

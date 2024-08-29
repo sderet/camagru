@@ -1,8 +1,11 @@
 <div class="comment">
     <div class="username">
-        <?php echo $comment->userID; ?>
+        <?php echo $comment["userID"]; ?>
+        <span class="posted-at">
+            <?php echo $comment["date"]; ?>
+        </span>
     </div>
     <div class="content">
-        <?php echo $comment->content; ?>
+        <?php echo $comment["content"]; ?>
     </div>
 </div>
