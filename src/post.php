@@ -1,14 +1,31 @@
 <?php
 	require_once "config.php";
 	require_once ROOT_PATH . "/helpers/getters.php";
+	session_start();
 
     $image = '';
 
-    if (isset($_GET['img'])) {
-        $image = get_post_from_id($_GET['img'], $mysqli);
+    if (isset($_GET['postid'])) {
+        $image = get_post_from_id($_GET['postid'], $mysqli);
 
         if ($image == false)
             header("Location: /");
+
+		$comment_content = '';		
+		if($_SERVER["REQUEST_METHOD"] == "POST"){
+			require "auth/is_logged.php";
+
+			require_once ROOT_PATH . "/helpers/setters.php";
+
+			$comment_content = trim($_POST['comment_content']);
+
+			// Check if there is some content to the comment are set properly
+			if ( !isset($_POST['comment_content']) || empty($comment_content))
+				exit();
+
+			create_comment($_GET['postid'], $comment_content, $_SESSION["id"], $mysqli);
+		}
+		
     } else {
         header("Location: /");
     }
@@ -31,7 +48,27 @@
 				<img class="post-image" src="/userimg/<?php echo $image; ?>"/>
 			</div>
 			<div class="sidebar-container">
-				Sidebar :3
+				<div class="sidebar-title">
+					Comments
+				</div>
+				<div class="comments">
+					<form action="/post/<?php echo $_GET['postid']; ?>" method="post" class="new_comment">
+						<input id="comment_content" type="text" name="comment_content" required="true"/>
+						<input type="submit" value="Send comment">
+					</form>
+					<?php 
+						$comments = get_comments_from_post($_GET['postid'], $mysqli);
+
+						if ($comments) {
+							foreach($comments as $comment) {
+								include(ROOT_PATH . "/templates/comment.php");
+							}
+						}
+						else {
+							echo "There are no comments here. Be the first to comment!";
+						}
+					?>
+				</div>
 			</div>
 		</div>
 

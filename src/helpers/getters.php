@@ -1,6 +1,5 @@
 <?php
-        function get_user_info_from_name($username, $mysqli)
-        {
+        function get_user_info_from_name($username, $mysqli) {
                 $id = '';
                 $mail = '';
 
@@ -24,8 +23,7 @@
                 ]);
         }
         
-        function get_post_from_id($postid, $mysqli)
-        {
+        function get_post_from_id($postid, $mysqli) {
                 $image = '';
 
                 $stmt = $mysqli->prepare("SELECT image FROM posts WHERE id = ?");
@@ -42,5 +40,27 @@
 		$stmt->fetch();
 
                 return ($image);
+        }
+
+        function get_comments_from_post($postid, $mysqli) {
+                $stmt = $mysqli->prepare("SELECT userID, created_at, content FROM comments WHERE postID = ? ORDER BY created_at DESC");
+                $stmt->bind_param("s", $postid);
+                if ($stmt->execute() == false)
+                        return (false);
+
+                $stmt->store_result();
+
+		if ($stmt->num_rows < 1)
+                        return (false);
+
+                
+                $comments = [];
+
+		$stmt->bind_result($userID, $date, $text);
+
+		while ($stmt->fetch())
+                        array_push($comments, ["userID" => $userID, "date" => $date, "content" => $text]);
+
+                return ($comments);
         }
 ?>

@@ -31,4 +31,18 @@
 
                 return ($postid);
         }
+
+        function create_comment($postID, $content, $userID, $mysqli) {
+
+                $stmt = $mysqli->prepare("INSERT INTO comments (postID, userID, content) VALUES (?, ?, ?)");
+                $stmt->bind_param("sss", $postID, $userID, $content);
+                
+                if ($stmt->execute() == false)
+                        return (false);
+
+                $stmt->close();
+
+                return (true);
+
+        }
 ?>
