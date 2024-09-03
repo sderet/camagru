@@ -1,0 +1,48 @@
+<?php
+	require_once "../config.php";
+	require_once ROOT_PATH . "/helpers/setters.php";
+	session_start();
+ 
+	require ROOT_PATH . "/auth/is_logged.php";
+
+        $new_password = '';
+	$error_text = '';
+
+	if($_SERVER["REQUEST_METHOD"] == "POST" && !empty(trim($_POST['new_password']))){
+                $new_password = trim($_POST['new_password']);
+
+		if (strlen($new_password) < 8)
+			$error_text = "Password should be at least 8 characters long.<br>";
+                else if (!change_password($_SESSION["id"], $new_password, $mysqli))
+                        $error_text = "Something went wrong! Please try again later.<br>";
+        }
+?>
+
+<!DOCTYPE html>
+<html>
+	<head>
+		<?php include(ROOT_PATH . "/templates/head.php"); ?>
+	</head>
+
+
+	<body>
+                <header>
+		        <?php include(ROOT_PATH . "/templates/header.php"); ?>
+                </header>
+
+		<div class="body-container">
+			<form action="change_password.php" method="post" class="main-content-container">
+                                <label for="new_password">New password:</label>
+				<input id="new_password" type="password" name="new_password" required="true" value="" />
+
+				<div class="error-text">
+					<?php echo $error_text ?>
+				</div>
+
+				<input type="submit" value="Confirm">
+			</form>
+		</div>
+
+		<?php include(ROOT_PATH . "/templates/footer.php"); ?>
+	</body>
+</html>

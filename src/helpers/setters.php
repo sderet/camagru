@@ -1,6 +1,23 @@
 <?php
         require_once ROOT_PATH . "/helpers/getters.php";
 
+        function change_password($id, $new_password, $mysqli) {
+                // Hash the password
+                $hashed_password = password_hash($new_password, PASSWORD_BCRYPT);
+
+                // Add the new user in the database
+                $stmt = $mysqli->prepare("UPDATE users SET password = ? WHERE id = ?");
+                if ($stmt == false)
+                        return (false);
+
+                $stmt->bind_param("ss", $hashed_password, $id);
+                if ($stmt->execute()) {
+                        header("Location: /");
+                }
+                else
+                        return (false);
+        }
+
         // Returns the ID of the created post
         function create_post_with_image($username, $image, $mysqli)
         {
