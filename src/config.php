@@ -2,10 +2,10 @@
         define('ROOT_PATH', dirname(__FILE__));
 
         //These are the defined authentication environment in the db service
-        $database = "MYSQL_DATABASE";
-        $server = 'db';
-        $user = 'MYSQL_USER';
-        $pass = 'MYSQL_PASSWORD';
+        $database = getenv('MYSQL_DATABASE');
+        $server = "db";
+        $user = getenv('MYSQL_USER');
+        $pass = getenv('MYSQL_PASSWORD');
 
         mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
         

@@ -17,6 +17,7 @@
 	$username = "";
 	$password = "";
 	$hashed_password = "";
+	$confirmed_mail = 0;
 
 	$error_text = "";
 
@@ -24,7 +25,7 @@
 		$username = trim($_POST['username']);
 		$password = trim($_POST['password']);
 
-		$stmt = $mysqli->prepare("SELECT id, username, password FROM users WHERE username = ? OR mail = ?");
+		$stmt = $mysqli->prepare("SELECT id, username, password, confirmed_mail FROM users WHERE username = ? OR mail = ?");
 		$stmt->bind_param("ss", $username, $username);
 		if ($stmt->execute() == false) {
 			$error_text = "Something went wrong. Please try again later!<br>";
@@ -36,25 +37,29 @@
 		if ($stmt->num_rows != 1) {
 			$error_text = "Username or password is incorrect.<br>";
 		}
-
-		$stmt->bind_result($id, $username, $hashed_password);
-		$stmt->fetch();
-
-		if (password_verify($password, $hashed_password)) {
-			session_start();
-
-			// Set session
-			$_SESSION["logged"] = true;
-			$_SESSION["id"] = $id;
-			$_SESSION["username"] = $username;
-
-			if (isset($_GET['redirect']))
-				header("location: " . $_GET['redirect']);
-			else
-				header("location: /");
-		}
 		else {
-			$error_text = "Username or password is incorrect.<br>";
+			$stmt->bind_result($id, $username, $hashed_password, $confirmed_mail);
+			$stmt->fetch();
+
+			if ($confirmed_mail !== 1) {
+				$error_text = "Please confirm your email address.<br>Haven't received your confirmation mail? <a href='/auth/new_confirm_mail'>Get a new confirmation email.</a><br>";
+			}
+			else if (password_verify($password, $hashed_password)) {
+				session_start();
+
+				// Set session
+				$_SESSION["logged"] = true;
+				$_SESSION["id"] = $id;
+				$_SESSION["username"] = $username;
+
+				if (isset($_GET['redirect']))
+					header("location: " . $_GET['redirect']);
+				else
+					header("location: /");
+			}
+			else {
+				$error_text = "Username or password is incorrect.<br>";
+			}
 		}
 		$stmt->close();
 	}
