@@ -23,6 +23,7 @@ a {
 	padding-top: 15px;
 	padding-bottom: 15px;
 	padding-left: 10px;
+	padding-right: 10px;
 
 	background-color: #1b1919;
 
@@ -34,6 +35,7 @@ a {
 	flex-basis: 70%;
 
 	border-radius: 10px;
+
 }
 
 .main-content-container.login-form {
@@ -112,61 +114,4 @@ footer {
 
 footer div:first-child {
 	margin-bottom: 10px;
-}
-
-.comments {
-
-	overflow-y: auto;
-
-	.new_comment {
-		display: flex;
-		flex-direction: column;
-		width: 100%;
-		margin-bottom: 20px;
-
-		.comment_input {
-			background-color: #333333;
-			color: white;
-
-			border: none;
-			border-bottom: 2px solid whitesmoke;
-			resize: vertical;
-		}
-
-		input[type=submit] {
-			background-color: #333333;
-			color: white;
-			font-weight: bold;
-
-			border-radius: 5px;
-			border-width: 0px;
-			padding: 5px;
-
-			align-self: flex-end;
-		}
-		input[type=submit]:focus {
-			background-color: #555555;
-		}
-	}
-
-	.comment {
-		border-radius: 5px;
-		background-color: #222222;
-
-		padding: 5px;
-		margin-bottom: 10px;
-
-		.username {
-			font-weight: bold;
-			margin-bottom: 5px;
-		}
-		.posted-at {
-			font-weight: lighter;
-			color: #acacac;
-		}
-
-		.content {
-			padding-left: 10px;
-		}
-	}
 }

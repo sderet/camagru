@@ -3,7 +3,7 @@
 	require_once ROOT_PATH . "/helpers/setters.php";
 	session_start();
  
-	require "auth/is_logged.php";
+	require ROOT_PATH . "/auth/is_logged.php";
 ?>
 
 <!DOCTYPE html>

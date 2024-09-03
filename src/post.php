@@ -3,28 +3,29 @@
 	require_once ROOT_PATH . "/helpers/getters.php";
 	session_start();
 
-    $image = '';
+	$image_info = false;
 
-    if (isset($_GET['postid'])) {
-        $image = get_post_from_id($_GET['postid'], $mysqli);
+	if (isset($_GET['postid'])) {
+	        $image_info = get_post_info_from_id($_GET['postid'], $mysqli);
 
-        if ($image == false)
-            header("Location: /");
+        if ($image_info == false)
+		header("Location: /");
 
-		$comment_content = '';		
-		if($_SERVER["REQUEST_METHOD"] == "POST"){
-			require "auth/is_logged.php";
+	$comment_content = '';		
+	if($_SERVER["REQUEST_METHOD"] == "POST"){
+		require ROOT_PATH . "/auth/is_logged.php";
 
-			require_once ROOT_PATH . "/helpers/setters.php";
+		require_once ROOT_PATH . "/helpers/setters.php";
 
-			$comment_content = trim($_POST['comment_content']);
+		$comment_content = trim($_POST['comment_content']);
 
-			// Check if there is some content to the comment are set properly
-			if ( !isset($_POST['comment_content']) || empty($comment_content))
-				exit();
+		// Check if there is some content to the comment
+		if (!isset($_POST['comment_content']) || empty($comment_content))
+			exit();
 
-			create_comment($_GET['postid'], $comment_content, $_SESSION["id"], $mysqli);
-		}
+		create_comment($_GET['postid'], $comment_content, $_SESSION["id"], $mysqli);
+		header("Location: /post/" . $_GET['postid']);
+	}
 		
     } else {
         header("Location: /");
@@ -35,6 +36,7 @@
 <html>
 	<head>
 		<?php include(ROOT_PATH . "/templates/head.php"); ?>
+		<link rel="stylesheet" href="/styles/post.css">
 	</head>
 
 
@@ -45,7 +47,19 @@
 
 		<div class="body-container">
 			<div class="main-content-container">
-				<img class="post-image" src="/userimg/<?php echo $image; ?>"/>
+    				<div class="username">
+				    	<?php echo $image_info["username"]; ?>
+					<span class="posted-at">
+						<?php echo $image_info["created_at"]; ?>
+					</span>
+				</div>
+				<?php if (!empty($image_info["content"])) : ?>
+	    				<div class="post-text">
+						<?php echo $image_info["content"]; ?>
+					</div>
+				<?php endif ; ?>
+				<hr>
+				<img class="post-image" src="/userimg/<?php echo $image_info["image"]; ?>"/>
 			</div>
 			<div class="sidebar-container">
 				<div class="sidebar-title">
@@ -64,7 +78,7 @@
 							<input type="submit" value="Comment">
 						</form>
 					<?php else : ?>
-						<a href="/auth/login">Log in</a> to post your own comment.
+						<a href="/auth/login?redirect=<?php echo $_SERVER['REQUEST_URI']; ?>">Log in</a> to post your own comment.
 					<?php endif; ?>
 					<?php 
 						$comments = get_comments_from_post($_GET['postid'], $mysqli);

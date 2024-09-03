@@ -47,7 +47,11 @@
 			$_SESSION["logged"] = true;
 			$_SESSION["id"] = $id;
 			$_SESSION["username"] = $username;
-			header("location: /");
+
+			if (isset($_GET['redirect']))
+				header("location: " . $_GET['redirect']);
+			else
+				header("location: /");
 		}
 		else {
 			$error_text = "Username or password is incorrect.<br>";
@@ -69,7 +73,7 @@
 		</header>
 
 		<div class="body-container">
-			<form action="login.php" method="post" class="main-content-container">
+			<form action="<?php echo $_SERVER['REQUEST_URI']; ?>" method="post" class="main-content-container">
                                	<label for="username">Username:</label>
 				<input id="username" type="text" name="username" required="true" value="<?php echo $username; ?>" />
                                 <label for="password">Password:</label>
@@ -83,7 +87,7 @@
 			</form>
 			<div class="sidebar-container">
 				No account?<br/>
-                                <a href="/auth/signin.php">Create an account</a>
+                                <a href="/auth/signin">Create an account</a>
 
 			</div>
 		</div>
