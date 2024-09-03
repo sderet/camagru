@@ -6,6 +6,6 @@
         </span>
     </div>
     <div class="content">
-        <?php echo $comment["content"]; ?>
+        <?php echo htmlspecialchars($comment["content"], ENT_QUOTES); ?>
     </div>
 </div>

@@ -14,7 +14,6 @@ services:
       - "8082:3306"
     volumes:
       - dbdata:/var/lib/mysql
-      - imgdata:/var/www/html/userimg
   web:
     container_name: camagru-php
     image: camagru:php_img
@@ -22,6 +21,8 @@ services:
       context: ./
     ports:
       - 8888:80
+    volumes:
+      - imgdata:/var/www/html/userimg
     depends_on:
       - db
   mailhog:
