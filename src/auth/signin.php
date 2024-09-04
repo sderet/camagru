@@ -34,18 +34,16 @@
 
 		if (!$error_text) {
 			// Find if any users with this username or mail exists already
-			$stmt = $mysqli->prepare("SELECT id FROM users WHERE username = ? OR mail = ?");
-			$stmt->bind_param("ss", $username, $mail);
-			if ($stmt->execute() == false) {
+			$stmt = $pdo->prepare("SELECT id FROM users WHERE username = ? OR mail = ?");
+
+			if ($stmt->execute([$username, $mail]) == false) {
 				$error_text = "Something went wrong. Please try again later!<br>";
 				$error_text .= $stmt->error;
 				die();
 			}
-			$stmt->store_result();
 
-			if ($stmt->num_rows > 0)
+			if ($stmt->rowCount() > 0)
 				$error_text .= "An user already exists with this username or email address. Please use a different username or email address.<br>";
-			$stmt->close();
 			
 			if (!$error_text) {
 				// Hash the password
@@ -54,14 +52,14 @@
 				$mail_confirm_id = uniqid("", true);
 
 				// Add the new user in the database
-				$stmt = $mysqli->prepare("INSERT INTO users (username, mail, password, confirmed_mail, mail_confirm_id) VALUES (?, ?, ?, 0, ?)");
+				$stmt = $pdo->prepare("INSERT INTO users (username, mail, password, confirmed_mail, mail_confirm_id) VALUES (?, ?, ?, 0, ?)");
 				if ($stmt == false) {
 					$error_text = "Something went wrong. Please try again later!<br>";
 					$error_text .= $stmt->error;
 					die();
 				}
-				$stmt->bind_param("ssss", $username, $mail, $hashed_password, $mail_confirm_id);
-				if ($stmt->execute()) {
+
+				if ($stmt->execute([$username, $mail, $hashed_password, $mail_confirm_id])) {
 					sendConfirmationMail($mail, $mail_confirm_id);
 					header("Location: confirm_mail");
 				}

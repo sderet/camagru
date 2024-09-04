@@ -25,21 +25,19 @@
 		$username = trim($_POST['username']);
 		$password = trim($_POST['password']);
 
-		$stmt = $mysqli->prepare("SELECT id, username, password, confirmed_mail FROM users WHERE username = ? OR mail = ?");
-		$stmt->bind_param("ss", $username, $username);
-		if ($stmt->execute() == false) {
+		$stmt = $pdo->prepare("SELECT id, username, password, confirmed_mail FROM users WHERE username = ? OR mail = ?");
+
+		if ($stmt->execute([$username, $username]) == false) {
 			$error_text = "Something went wrong. Please try again later!<br>";
 			$error_text .= $stmt->error;
 			die();
 		}
-		$stmt->store_result();
 
-		if ($stmt->num_rows != 1) {
+		if ($stmt->rowCount() != 1) {
 			$error_text = "Username or password is incorrect.<br>";
 		}
 		else {
-			$stmt->bind_result($id, $username, $hashed_password, $confirmed_mail);
-			$stmt->fetch();
+			[$id, $username, $hashed_password, $confirmed_mail] = $stmt->fetch();
 
 			if ($confirmed_mail !== 1) {
 				$error_text = "Please confirm your email address.<br>Haven't received your confirmation mail? <a href='/auth/new_confirm_mail'>Get a new confirmation email.</a><br>";
@@ -61,7 +59,6 @@
 				$error_text = "Username or password is incorrect.<br>";
 			}
 		}
-		$stmt->close();
 	}
 ?>
 

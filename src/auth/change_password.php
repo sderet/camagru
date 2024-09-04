@@ -13,7 +13,7 @@
 
 		if (strlen($new_password) < 8)
 			$error_text = "Password should be at least 8 characters long.<br>";
-                else if (!change_password($_SESSION["id"], $new_password, $mysqli))
+                else if (!change_password($_SESSION["id"], $new_password, $pdo))
                         $error_text = "Something went wrong! Please try again later.<br>";
         }
 ?>

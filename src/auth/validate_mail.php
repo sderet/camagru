@@ -6,15 +6,14 @@
         if (isset($_GET['id'])) {
                 $mail_id = $_GET['id'];
 
-                $stmt = $mysqli->prepare("UPDATE users SET confirmed_mail = 1 WHERE mail_confirm_id = ?");
-                $stmt->bind_param("s", $mail_id);
-                if ($stmt->execute() == false) {
+                $stmt = $pdo->prepare("UPDATE users SET confirmed_mail = 1 WHERE mail_confirm_id = ?");
+
+                if ($stmt->execute([$mail_id]) == false) {
                         $main_text = "Something went wrong. Please try again later!<br>";
                         $main_text .= $stmt->error;
                 }
                 else {
-                        $stmt->store_result();
-                        if ($stmt->affected_rows != 1)
+                        if ($stmt->rowCount() != 1)
                                 $main_text = "The ID provided was incorrect, or your email address has already been confirmed.";
                         else
                                 $main_text = $success_text;

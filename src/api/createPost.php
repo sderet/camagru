@@ -42,7 +42,7 @@
                 }
         }
 
-	$postid = create_post_with_image($_SESSION["username"], $imageFile, $mysqli);
+	$postid = create_post_with_image($_SESSION["username"], $imageFile, $pdo);
 	if ($postid) {
                 echo json_encode(['start'=>$image_and_stickers, 'post'=>$postid]);
 		//header("Location: /post/". $postid);

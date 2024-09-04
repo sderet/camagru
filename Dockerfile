@@ -8,7 +8,8 @@ RUN apt-get update -y && apt-get install -y libpng-dev libwebp-dev libgd-dev
 #&& apt-get upgrade -y
 RUN docker-php-ext-configure gd --with-freetype=/usr/include/ --with-webp=/usr/include/ && docker-php-ext-install gd
 
-RUN docker-php-ext-install mysqli && docker-php-ext-enable mysqli
+RUN docker-php-ext-install pdo pdo_mysql
+RUN echo 'extension=php_pdo_mysql.dll' > /usr/local/etc/php/php.ini
 
 # For using mailhog to send emails
 RUN apt-get install --no-install-recommends --assume-yes --quiet ca-certificates curl git && rm -rf /var/lib/apt/lists/*
@@ -17,9 +18,6 @@ ENV PATH /usr/local/go/bin:$PATH
 RUN go get github.com/mailhog/mhsendmail
 RUN cp /root/go/bin/mhsendmail /usr/bin/mhsendmail
 RUN echo 'sendmail_path = /usr/bin/mhsendmail --smtp-addr mailhog:1025' > /usr/local/etc/php/php.ini
-
-#RUN docker-php-ext-install pdo pdo_mysql
-#RUN echo 'extension=php_pdo_mysql.dll' > /usr/local/etc/php/php.ini
 
 RUN mkdir /var/www/html/userimg
 RUN chown www-data:www-data -R /var/www/html/userimg

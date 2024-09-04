@@ -6,12 +6,20 @@
         $server = "db";
         $user = getenv('MYSQL_USER');
         $pass = getenv('MYSQL_PASSWORD');
+        $charset = 'utf8mb4';
 
-        mysqli_report(MYSQLI_REPORT_ERROR | MYSQLI_REPORT_STRICT);
-        
-        // check the MySQL connection status
-        $mysqli = new mysqli($server, $user, $pass, $database);
-        if ($mysqli->connect_error) {
-                die("Connection failed: " . $mysqli->connect_error);
+        $dsn = "mysql:host=$server;dbname=$database;charset=$charset";
+        $options = [
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_NUM,
+            PDO::ATTR_EMULATE_PREPARES   => false,
+        ];
+
+        try {
+                $pdo = new PDO($dsn, $user, $pass, $options);
+        } catch (PDOException $e) {
+                print "Error!: " . $e->getMessage() . "<br/>";
+                die();
         }
+
 ?>

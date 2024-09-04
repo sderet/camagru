@@ -23,19 +23,15 @@
                 $mail_confirm_id = uniqid("", true);
 
                 // Add the new user in the database
-                $stmt = $mysqli->prepare("UPDATE users SET mail_confirm_id = ? WHERE mail = ? AND confirmed_mail = 0");
+                $stmt = $pdo->prepare("UPDATE users SET mail_confirm_id = ? WHERE mail = ? AND confirmed_mail = 0");
                 if ($stmt == false) {
                         $error_text = "Something went wrong. Please try again later!<br>";
                         $error_text .= $stmt->error;
                         die();
                 }
-                
-                $stmt->bind_param("ss", $mail_confirm_id, $mail);
 
-                if ($stmt->execute()) {
-                        $stmt->store_result();
-
-                        if ($stmt->affected_rows != 1)
+                if ($stmt->execute([$mail_confirm_id, $mail])) {
+                        if ($stmt->rowCount() != 1)
                                 $error_text = "The address provided was incorrect, or your email has already been confirmed.";
                         else {
                                 sendConfirmationMail($mail, $mail_confirm_id);

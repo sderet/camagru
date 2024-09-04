@@ -1,17 +1,16 @@
 <?php
         require_once ROOT_PATH . "/helpers/getters.php";
 
-        function change_password($id, $new_password, $mysqli) {
+        function change_password($id, $new_password, $pdo) {
                 // Hash the password
                 $hashed_password = password_hash($new_password, PASSWORD_BCRYPT);
 
                 // Add the new user in the database
-                $stmt = $mysqli->prepare("UPDATE users SET password = ? WHERE id = ?");
+                $stmt = $pdo->prepare("UPDATE users SET password = ? WHERE id = ?");
                 if ($stmt == false)
                         return (false);
 
-                $stmt->bind_param("ss", $hashed_password, $id);
-                if ($stmt->execute()) {
+                if ($stmt->execute([$hashed_password, $id])) {
                         header("Location: /");
                 }
                 else
@@ -19,10 +18,10 @@
         }
 
         // Returns the ID of the created post
-        function create_post_with_image($username, $image, $mysqli)
+        function create_post_with_image($username, $image, $pdo)
         {
                 $dir = '/var/www/html/userimg/';
-                $user_info = get_user_info_from_name($username, $mysqli);
+                $user_info = get_user_info_from_name($username, $pdo);
 
                 // if dir doesn't exist, create it
                 if (!is_dir($dir)) {
@@ -36,28 +35,22 @@
                 if (imagepng($image, $file_name) == false)
                         return (false);
 
-                $stmt = $mysqli->prepare("INSERT INTO posts (userID, image) VALUES (?, ?)");
-                $stmt->bind_param("ss", $user_info["id"], $file_name_no_dir);
+                $stmt = $pdo->prepare("INSERT INTO posts (userID, image) VALUES (?, ?)");
                 
-                if ($stmt->execute() == false)
+                if ($stmt->execute([$user_info["id"], $file_name_no_dir]) == false)
                         return (false);
 
                 $postid = $stmt->insert_id;
 
-                $stmt->close();
-
                 return ($postid);
         }
 
-        function create_comment($postID, $content, $userID, $mysqli) {
+        function create_comment($postID, $content, $userID, $pdo) {
 
-                $stmt = $mysqli->prepare("INSERT INTO comments (postID, userID, content) VALUES (?, ?, ?)");
-                $stmt->bind_param("sss", $postID, $userID, $content);
+                $stmt = $pdo->prepare("INSERT INTO comments (postID, userID, content) VALUES (?, ?, ?)");
                 
-                if ($stmt->execute() == false)
+                if ($stmt->execute([$postID, $userID, $content]) == false)
                         return (false);
-
-                $stmt->close();
 
                 return (true);
 

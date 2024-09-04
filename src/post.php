@@ -6,7 +6,7 @@
 	$image_info = false;
 
 	if (isset($_GET['postid'])) {
-	        $image_info = get_post_info_from_id($_GET['postid'], $mysqli);
+	        $image_info = get_post_info_from_id($_GET['postid'], $pdo);
 
         if ($image_info == false)
 		header("Location: /");
@@ -23,7 +23,7 @@
 		if (!isset($_POST['comment_content']) || empty($comment_content))
 			exit();
 
-		create_comment($_GET['postid'], $comment_content, $_SESSION["id"], $mysqli);
+		create_comment($_GET['postid'], $comment_content, $_SESSION["id"], $pdo);
 		header("Location: /post/" . $_GET['postid']);
 	}
 		
@@ -81,7 +81,7 @@
 						<a href="/auth/login?redirect=<?php echo $_SERVER['REQUEST_URI']; ?>">Log in</a> to post your own comment.
 					<?php endif; ?>
 					<?php 
-						$comments = get_comments_from_post($_GET['postid'], $mysqli);
+						$comments = get_comments_from_post($_GET['postid'], $pdo);
 
 						if ($comments) {
 							foreach($comments as $comment) {

@@ -1,20 +1,16 @@
 <?php
-        function get_user_info_from_name($username, $mysqli) {
+        function get_user_info_from_name($username, $pdo) {
                 $id = '';
                 $mail = '';
 
-                $stmt = $mysqli->prepare("SELECT id, mail FROM users WHERE username = ?");
-                $stmt->bind_param("s", $username);
-                if ($stmt->execute() == false) 
-                        return (false);
-                
-                $stmt->store_result();
-
-		if ($stmt->num_rows != 1)
+                $stmt = $pdo->prepare("SELECT id, mail FROM users WHERE username = ?");
+                if ($stmt->execute([$username]) == false) 
                         return (false);
 
-		$stmt->bind_result($id, $mail);
-		$stmt->fetch();
+		if ($stmt->rowCount() != 1)
+                        return (false);
+
+		[$id, $mail] = $stmt->fetch();
 
                 return ([
                         "id" => $id,
@@ -23,22 +19,18 @@
                 ]);
         }
         
-        function get_user_info_from_id($id, $mysqli) {
+        function get_user_info_from_id($id, $pdo) {
                 $username = '';
                 $mail = '';
 
-                $stmt = $mysqli->prepare("SELECT username, mail FROM users WHERE id = ?");
-                $stmt->bind_param("s", $id);
-                if ($stmt->execute() == false) 
-                        return (false);
-                
-                $stmt->store_result();
-
-		if ($stmt->num_rows != 1)
+                $stmt = $pdo->prepare("SELECT username, mail FROM users WHERE id = ?");
+                if ($stmt->execute([$id]) == false) 
                         return (false);
 
-		$stmt->bind_result($username, $mail);
-		$stmt->fetch();
+		if ($stmt->rowCount() != 1)
+                        return (false);
+
+		[$username, $mail] = $stmt->fetch();
 
                 return ([
                         "id" => $id,
@@ -47,29 +39,26 @@
                 ]);
         }
         
-        function get_post_info_from_id($postid, $mysqli) {
+        function get_post_info_from_id($postid, $pdo) {
                 $image = '';
                 $username = '';
                 $content = '';
                 $created_at = '';
 
-                $stmt = $mysqli->prepare(
+                $stmt = $pdo->prepare(
                         "SELECT posts.image, users.username, posts.content, posts.created_at
                         FROM posts
                         INNER JOIN users ON posts.userID = users.id
                         WHERE posts.id = ?
                 ");
-                $stmt->bind_param("s", $postid);
-                if ($stmt->execute() == false)
+
+                if ($stmt->execute([$postid]) == false)
                         return (false);
 
-                $stmt->store_result();
-
-		if ($stmt->num_rows != 1)
+		if ($stmt->rowCount() != 1)
                         return (false);
 
-		$stmt->bind_result($image, $username, $content, $created_at);
-		$stmt->fetch();
+		[$image, $username, $content, $created_at] = $stmt->fetch();
 
                 return ([
                         "image" => $image,
@@ -79,27 +68,23 @@
                 ]);
         }
 
-        function get_comments_from_post($postid, $mysqli) {
-                $stmt = $mysqli->prepare(
+        function get_comments_from_post($postid, $pdo) {
+                $stmt = $pdo->prepare(
                         "SELECT comments.userID, users.username, comments.created_at, comments.content
                         FROM comments
                         INNER JOIN users ON comments.userID = users.id
                         WHERE comments.postID = ? ORDER BY created_at DESC
                 ");
-                $stmt->bind_param("s", $postid);
-                if ($stmt->execute() == false)
+
+                if ($stmt->execute([$postid]) == false)
                         return (false);
 
-                $stmt->store_result();
-
-		if ($stmt->num_rows < 1)
+		if ($stmt->rowCount() < 1)
                         return (false);
 
                 $comments = [];
 
-		$stmt->bind_result($userID, $username, $date, $text);
-
-		while ($stmt->fetch())
+		while ([$userID, $username, $date, $text] = $stmt->fetch())
                         array_push($comments, ["userID" => $userID, "username" => $username, "date" => $date, "content" => $text]);
 
                 return ($comments);
