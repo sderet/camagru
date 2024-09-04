@@ -40,7 +40,7 @@
                 if ($stmt->execute([$user_info["id"], $file_name_no_dir]) == false)
                         return (false);
 
-                $postid = $stmt->insert_id;
+                $postid = $pdo->lastInsertId();
 
                 return ($postid);
         }
