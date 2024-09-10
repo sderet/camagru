@@ -7,14 +7,22 @@
 
         $new_password = '';
 	$error_text = '';
+	$confirmpassword = '';
 
 	if($_SERVER["REQUEST_METHOD"] == "POST" && !empty(trim($_POST['new_password']))){
                 $new_password = trim($_POST['new_password']);
+		$confirmpassword = trim($_POST['confirmpassword']);
 
-		if (strlen($new_password) < 8)
-			$error_text = "Password should be at least 8 characters long.<br>";
-                else if (!change_password($_SESSION["id"], $new_password, $pdo))
-                        $error_text = "Something went wrong! Please try again later.<br>";
+		// Check if all fields are set properly
+	        if ( !isset($_POST['new_password'], $_POST['confirmpassword']) ||
+				empty($new_password) || empty($confirmpassword))
+			$error_text .= "All fields are required.<br>";
+		else {
+			if (strlen($new_password) < 8)
+				$error_text = "Password should be at least 8 characters long.<br>";
+	                else if (!change_password($_SESSION["id"], $new_password, $pdo))
+	                        $error_text = "Something went wrong! Please try again later.<br>";
+		}
         }
 ?>
 
@@ -34,6 +42,8 @@
 			<form action="change_password.php" method="post" class="main-content-container">
                                 <label for="new_password">New password:</label>
 				<input id="new_password" type="password" name="new_password" required="true" value="" />
+                                <label for="confirmpassword">Confirm new password:</label>
+				<input id="confirmpassword" type="password" name="confirmpassword" required="" />
 
 				<div class="error-text">
 					<?php echo $error_text ?>

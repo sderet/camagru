@@ -86,7 +86,11 @@
 				</div>
 
 				<input type="submit" value="Confirm">
+				<div class="lowkey-text">
+					Forgot your credentials? <i><a href="/auth/reset_password_mail">Reset your password.</a></i>
+				</div>
 			</form>
+
 			<div class="sidebar-container">
 				No account?<br/>
                                 <a href="/auth/signin">Create an account</a>
