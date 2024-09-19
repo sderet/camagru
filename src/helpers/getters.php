@@ -38,7 +38,29 @@
                         "mail" => $mail
                 ]);
         }
-        
+
+        function get_postids_from_user($userID, $pdo) {
+                $stmt = $pdo->prepare(
+                        "SELECT posts.id
+                        FROM posts
+                        WHERE posts.userID = ?
+                ");
+
+                if ($stmt->execute([$userID]) == false)
+                        return (false);
+
+		if ($stmt->rowCount() < 1)
+                        return (false);
+
+                $postIDs = [];
+                $postID = '';
+
+                while ([$postID] = $stmt->fetch())
+                        array_push($postIDs, $postID);
+
+                return ($postIDs);
+        }
+
         function get_post_info_from_id($postid, $pdo) {
                 $image = '';
                 $username = '';
@@ -50,6 +72,7 @@
                         FROM posts
                         INNER JOIN users ON posts.userID = users.id
                         WHERE posts.id = ?
+                        ORDER BY posts.created_at DESC
                 ");
 
                 if ($stmt->execute([$postid]) == false)
