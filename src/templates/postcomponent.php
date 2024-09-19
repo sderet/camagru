@@ -3,7 +3,6 @@
 	// $postID: string - The ID of the post to display
 	// $post_content: [] - The content of the post, as obtained from a getter function such as get_post_info_from_id
 
-	require_once "../config.php";
 	require_once ROOT_PATH . "/helpers/getters.php";
 ?>
 

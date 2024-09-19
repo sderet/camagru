@@ -6,6 +6,8 @@
 	if (!isset($_GET['userid'])) {
                 header("Location: /");
         }
+
+	$userinfo = get_user_info_from_id($_GET['userid'], $pdo);
 ?>
 
 <!DOCTYPE html>
@@ -20,8 +22,10 @@
         <header>
             <?php include(ROOT_PATH . "/templates/header.php"); ?>
         </header>
-
-		<div class="body-container">
+		<div class="small-profile">
+			<h3><?php echo $userinfo["username"]; ?></h3>
+		</div>
+		<div class="posts-container">
 			<?php 
 				$posts = get_postids_from_user($_GET['userid'], $pdo);
 
@@ -29,10 +33,14 @@
 					foreach($posts as $postID) {
                                                 $post_content = get_post_info_from_id($postID, $pdo);
 
+						echo '<div class="body-container">';
+
                                                 if (!$post_content)
                                                         echo "There was an error retrieving this post. Oops!";
                                                 else
 						        include(ROOT_PATH . "/templates/postcomponent.php");
+						
+						echo '</div>';
 					}
 				}
 				else {

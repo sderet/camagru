@@ -19,9 +19,25 @@ a {
 	color: #acacac !important;
 }
 
+.title {
+	margin: 0;
+}
+
 .body-container {
 	display: flex;
 	flex: 1;
+}
+
+.small-profile {
+	display: flex;
+	flex: 1;
+	justify-content: center;
+}
+
+.posts-container {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
 }
 
 .main-content-container {
