@@ -22,9 +22,11 @@
         <header>
             <?php include(ROOT_PATH . "/templates/header.php"); ?>
         </header>
-		<div class="small-profile">
-			<h3><?php echo $userinfo["username"]; ?></h3>
-		</div>
+		<?php if ($userinfo) : ?>
+			<div class="small-profile">
+				<h3><?php echo $userinfo["username"]; ?></h3>
+			</div>
+		<?php endif ; ?>
 		<div class="posts-container">
 			<?php 
 				$posts = get_postids_from_user($_GET['userid'], $pdo);
