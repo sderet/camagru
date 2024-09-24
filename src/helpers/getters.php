@@ -39,6 +39,27 @@
                 ]);
         }
 
+        function get_all_postids($pdo) {
+                $stmt = $pdo->prepare(
+                        "SELECT posts.id
+                        FROM posts
+                ");
+
+                if ($stmt->execute() == false)
+                        return (false);
+
+		if ($stmt->rowCount() < 1)
+                        return (false);
+
+                $postIDs = [];
+                $postID = '';
+
+                while ([$postID] = $stmt->fetch())
+                        array_push($postIDs, $postID);
+
+                return ($postIDs);
+        }
+
         function get_postids_from_user($userID, $pdo) {
                 $stmt = $pdo->prepare(
                         "SELECT posts.id

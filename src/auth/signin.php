@@ -109,7 +109,5 @@
 		</div>
 
 		<?php include(ROOT_PATH . "/templates/footer.php"); ?>
-
-		<script src="./signin.js" async defer></script>
 	</body>
 </html>

@@ -99,7 +99,5 @@
 		</div>
 
 		<?php include(ROOT_PATH . "/templates/footer.php"); ?>
-
-		<script src="./login.js" async defer></script>
 	</body>
 </html>

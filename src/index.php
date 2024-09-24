@@ -1,45 +1,45 @@
 <?php
 	require_once "config.php";
-	require_once ROOT_PATH . "/helpers/setters.php";
+	require_once ROOT_PATH . "/helpers/getters.php";
 	session_start();
- 
-	require ROOT_PATH . "/auth/is_logged.php";
 ?>
 
 <!DOCTYPE html>
 <html>
 	<head>
 		<?php include(ROOT_PATH . "/templates/head.php"); ?>
+		<link rel="stylesheet" href="/styles/post.css">
 	</head>
 
 
 	<body>
-		<header>
-			<?php include(ROOT_PATH . "/templates/header.php"); ?>
-		</header>
+        <header>
+            <?php include(ROOT_PATH . "/templates/header.php"); ?>
+        </header>
+		<div class="posts-container">
+			<?php 
+				$posts = get_all_postids($pdo);
 
-		<div class="body-container">
-			<div class="main-content-container">
-				<button id="pause" onclick="pauseWebcam()" disabled></button>
-				<button id="" onclick="sendImageToBack()">Sauvegarder</button>
+				if ($posts) {
+					foreach($posts as $postID) {
+                                                $post_content = get_post_info_from_id($postID, $pdo);
 
-				<video class="video" id="webcam" autoplay="true"></video>
+						echo '<div class="body-container">';
 
-				<canvas id="canvas" class="video"></canvas>
-			</div>
-			<div class="sidebar-container">
-				first sidebar div
-				<div class="stickers-container">
-					<img class="sticker" src='./img/But_aserua1.webp' style="cursor:grab"/>
-					<img class="sticker" src='./img/leosword.png' style="cursor:grab"/>
-					<img class="sticker" src='./img/But_aserua1.webp' style="cursor:grab"/>
-					<img class="sticker" src='./img/But_aserua1.webp' style="cursor:grab"/>
-				</div>
-			</div>
+                                                if (!$post_content)
+                                                        echo "There was an error retrieving this post. Oops!";
+                                                else
+						        include(ROOT_PATH . "/templates/postcomponent.php");
+						
+						echo '</div>';
+					}
+				}
+				else {
+					echo "There are no posts here.";
+				}
+			?>
 		</div>
 
 		<?php include(ROOT_PATH . "/templates/footer.php"); ?>
-
-		<script src="./index.js" async defer></script>
 	</body>
 </html>
