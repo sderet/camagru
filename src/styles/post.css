@@ -1,6 +1,11 @@
 
+.body-container {
+	justify-content: center;
+}
+
 .main-content-container {
 	color: white;
+	max-width: 700px;
 
 	.username {
 		font-weight: bold;
@@ -23,6 +28,10 @@
 		width: 50%;
 		margin-left: 25%;
 	}
+}
+
+.sidebar-container {
+	min-width: fit-content;
 }
 
 .comments {

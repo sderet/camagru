@@ -103,7 +103,7 @@
 			</form>
 			<div class="sidebar-container">
 				Already have an account?<br/>
-                                <a href="/auth/login.php">Log in</a>
+                                <a href="/auth/login">Log in</a>
 
 			</div>
 		</div>

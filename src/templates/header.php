@@ -4,8 +4,11 @@
         </a>
 </h1>
 
-<?php if (isset($_SESSION["logged"]) && $_SESSION["logged"] == true) : ?> 
-	<form action="/auth/logout" method="post">
-		<input type="submit" value="Logout"/>
-	</form>
-<?php endif ; ?>
+<div class="personal-buttons">
+	<?php if (isset($_SESSION["logged"]) && $_SESSION["logged"] == true) : ?> 
+		<a href="/profile/<?php echo $_SESSION["id"]; ?>">Profile</a>
+		<a href="/auth/logout">Log out</a>
+	<?php else : ?>
+		<a href="/auth/login">Log in</a>
+	<?php endif ; ?>
+</div>

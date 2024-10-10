@@ -1,3 +1,14 @@
+/* Hide scrollbar for Chrome, Safari and Opera */
+html::-webkit-scrollbar {
+	display: none;
+}
+html {
+	background-color: #1b1919;
+	
+	-ms-overflow-style: none;  /* IE and Edge */
+	scrollbar-width: none;  /* Firefox */
+}
+
 body {
 	/*padding: 10px;*/
 	margin: 0px;
@@ -7,6 +18,9 @@ body {
 	display:flex;
 	flex-direction: column;
 	color: white;
+
+	max-width: 1300px;
+	margin: auto;
 }
 
 a {
@@ -23,6 +37,12 @@ a {
 	margin: 0;
 }
 
+.personal-buttons {
+	display: flex;
+	flex-direction: column;
+	margin-left: auto;
+}
+
 .body-container {
 	display: flex;
 	flex: 1;
@@ -32,6 +52,24 @@ a {
 	display: flex;
 	flex: 1;
 	justify-content: center;
+}
+
+.create-post-button-container {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+
+	margin-right: 20px;
+	margin-left: 20px;
+
+	.button {
+		background-color: black;
+		border-radius: 10px;
+		border: none;
+		padding: 10px;
+		width: fit-content;
+		align-self: center;
+	}
 }
 
 .posts-container {

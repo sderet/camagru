@@ -16,6 +16,13 @@
         <header>
             <?php include(ROOT_PATH . "/templates/header.php"); ?>
         </header>
+		<div class="create-post-button-container">
+			<?php if(isset($_SESSION["logged"]) && $_SESSION["logged"] == true) : ?>
+				<a class="button" href="/newpost">Create your own post</a>
+			<?php else : ?>
+				<span><a href="/auth/login">Log in</a> to create you own post.</span>
+			<?php endif; ?>
+		</div>
 		<div class="posts-container">
 			<?php 
 				$posts = get_all_postids($pdo);

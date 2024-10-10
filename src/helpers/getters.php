@@ -85,11 +85,12 @@
         function get_post_info_from_id($postid, $pdo) {
                 $image = '';
                 $username = '';
+                $userid = '';
                 $content = '';
                 $created_at = '';
 
                 $stmt = $pdo->prepare(
-                        "SELECT posts.image, users.username, posts.content, posts.created_at
+                        "SELECT posts.image, users.username, users.id, posts.content, posts.created_at
                         FROM posts
                         INNER JOIN users ON posts.userID = users.id
                         WHERE posts.id = ?
@@ -102,11 +103,12 @@
 		if ($stmt->rowCount() != 1)
                         return (false);
 
-		[$image, $username, $content, $created_at] = $stmt->fetch();
+		[$image, $username, $userid, $content, $created_at] = $stmt->fetch();
 
                 return ([
                         "image" => $image,
                         "username" => $username,
+                        "userid" => $userid,
                         "content" => $content,
                         "created_at" => $created_at
                 ]);
