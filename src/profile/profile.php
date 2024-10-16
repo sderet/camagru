@@ -24,7 +24,7 @@
         </header>
 		<?php if ($userinfo) : ?>
 			<div class="small-profile">
-				<h3><?php echo $userinfo["username"]; ?></h3>
+				<h2><?php echo $userinfo["username"]; ?></h2>
 			</div>
 		<?php endif ; ?>
 		<div class="posts-container">

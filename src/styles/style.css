@@ -50,13 +50,11 @@ a {
 
 .small-profile {
 	display: flex;
-	flex: 1;
 	justify-content: center;
 }
 
 .create-post-button-container {
 	display: flex;
-	flex: 1;
 	flex-direction: column;
 
 	margin-right: 20px;
@@ -76,6 +74,11 @@ a {
 	display: flex;
 	flex: 1;
 	flex-direction: column;
+
+	span {
+		margin-left: 20px;
+		margin-right: 20px;
+	}
 }
 
 .main-content-container {

@@ -9,7 +9,7 @@
 <div class="main-content-container">
 	<div class="username">
 	    	<a href="/profile/<?php echo $post_content["userid"]; ?>" ><?php echo $post_content["username"]; ?></a>
-		<span class="posted-at">
+		<span class="posted-at" title="<?php echo $post_content["created_at"]; ?>">
 			<?php echo $post_content["created_at"]; ?>
 		</span>
 	</div>

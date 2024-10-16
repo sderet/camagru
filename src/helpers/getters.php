@@ -42,7 +42,7 @@
         function get_all_postids($pdo) {
                 $stmt = $pdo->prepare(
                         "SELECT posts.id
-                        FROM posts
+                        FROM posts ORDER BY created_at DESC
                 ");
 
                 if ($stmt->execute() == false)

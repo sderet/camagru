@@ -42,7 +42,7 @@
 					}
 				}
 				else {
-					echo "There are no posts here.";
+					echo "<span>There are no posts here.</span>";
 				}
 			?>
 		</div>
