@@ -34,6 +34,7 @@
 						type="text"
 						name="comment_content"
 						required="true"
+						maxlength="999"
 						placeholder="Write your comment here!"></textarea>
 				<input type="submit" value="Comment">
 			</form>

@@ -30,6 +30,10 @@
 	}
 }
 
+.sidebar-container {
+	max-width: 30%;
+}
+
 .comments {
 
 	overflow-y: auto;
@@ -83,6 +87,7 @@
 
 		.content {
 			padding-left: 10px;
+			word-wrap: break-word;
 		}
 	}
 }

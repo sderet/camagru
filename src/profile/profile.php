@@ -25,6 +25,9 @@
 		<?php if ($userinfo) : ?>
 			<div class="small-profile">
 				<h2><?php echo $userinfo["username"]; ?></h2>
+				<?php if (!isset($_GET['userid']) && $_GET['userid'] == $_SESSION["id"]) : ?>
+					<a href="/auth/change_password">Change password</a>
+				<?php endif ; ?>
 			</div>
 		<?php endif ; ?>
 		<div class="posts-container">

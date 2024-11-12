@@ -10,5 +10,6 @@
 		<a href="/auth/logout">Log out</a>
 	<?php else : ?>
 		<a href="/auth/login">Log in</a>
+		<a href="/auth/signin">Sign in</a>
 	<?php endif ; ?>
 </div>

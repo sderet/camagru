@@ -27,3 +27,11 @@ CREATE TABLE IF NOT EXISTS comments (
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         content VARCHAR(1000)
 );
+
+CREATE TABLE IF NOT EXISTS likes (
+        userID INT NOT NULL,
+        postID INT NOT NULL,
+        foreign key (postID) references posts(id) on delete cascade on update cascade,
+        foreign key (userID) references users(id) on delete cascade on update cascade,
+        PRIMARY KEY(post_id, user_id)
+)
