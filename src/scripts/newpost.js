@@ -44,7 +44,7 @@ let canvasBuffer = null;
 
 
 function sendImageToBack() {
-	fetch("api/createPost.php", {
+	fetch("/api/createPost.php", {
 		method: "POST",
 		body: JSON.stringify(imageAndStickers),
 		headers: {

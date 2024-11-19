@@ -12,6 +12,15 @@
 		<span class="posted-at" title="<?php echo $post_content["created_at"]; ?>">
 			<?php echo $post_content["created_at"]; ?>
 		</span>
+		<?php if(isset($_SESSION["logged"]) && $_SESSION["logged"] == true) : ?>
+			<a class="like_button" onclick="likePost(<?php echo $postID; ?>)" id="like-<?php echo $postID; ?>">
+				<?php if(is_already_liked($postID, $_SESSION["id"], $pdo) == true) : ?>
+					♥
+				<?php else : ?>
+					♡
+				<?php endif ; ?>
+			</a>
+		<?php endif ; ?>
 	</div>
 	<?php if (!empty($post_content["content"])) : ?>
 		<div class="post-text">

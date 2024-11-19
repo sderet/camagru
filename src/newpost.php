@@ -40,6 +40,6 @@
 
 		<?php include(ROOT_PATH . "/templates/footer.php"); ?>
 
-		<script src="./newpost.js" async defer></script>
+		<script src="/scripts/newpost.js" async defer></script>
 	</body>
 </html>

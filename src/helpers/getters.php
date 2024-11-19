@@ -135,4 +135,16 @@
 
                 return ($comments);
         }
+
+        function is_already_liked($postid, $userid, $pdo) {
+                $stmt = $pdo->prepare("SELECT likes.userID FROM likes WHERE likes.postID = ? AND likes.userID = ?");
+
+                if ($stmt->execute([$postid, $userid]) == false)
+                        return (false);
+                
+		if ($stmt->rowCount() < 1)
+                        return (false);
+
+                return (true);
+        }
 ?>

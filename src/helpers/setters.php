@@ -55,4 +55,18 @@
                 return (true);
 
         }
+
+        function like_post($postID, $userID, $pdo) {
+                $is_liked = is_already_liked($postID, $userID, $pdo);
+                
+                if ($is_liked == true)
+                        $stmt = $pdo->prepare("DELETE FROM likes WHERE likes.postID = ? AND likes.userID = ?");
+                else
+                        $stmt = $pdo->prepare("INSERT INTO likes (postID, userID) VALUES (?, ?)");
+
+                if ($stmt->execute([$postID, $userID]) == false)
+                        return (false);
+
+                return (true);
+        }
 ?>

@@ -1,6 +1,7 @@
 DROP TABLE IF EXISTS users;
 DROP TABLE IF EXISTS posts;
 DROP TABLE IF EXISTS comments;
+DROP TABLE IF EXISTS likes;
 
 CREATE TABLE IF NOT EXISTS users (
         id INT NOT NULL PRIMARY KEY AUTO_INCREMENT,
@@ -33,5 +34,5 @@ CREATE TABLE IF NOT EXISTS likes (
         postID INT NOT NULL,
         foreign key (postID) references posts(id) on delete cascade on update cascade,
         foreign key (userID) references users(id) on delete cascade on update cascade,
-        PRIMARY KEY(post_id, user_id)
-)
+        PRIMARY KEY(postID, userID)
+);
