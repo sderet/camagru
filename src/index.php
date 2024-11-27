@@ -13,6 +13,7 @@
 
 
 	<body>
+		<script>0</script>
         <header>
             <?php include(ROOT_PATH . "/templates/header.php"); ?>
         </header>

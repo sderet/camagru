@@ -1,0 +1,32 @@
+button {
+    background-color: lightgray;
+
+    border: none;
+    border-radius: 5px;
+    padding: 5px 10px 5px 10px;
+    font-weight: bold;
+
+    align-self: end;
+}
+
+button:hover {
+    background-color: gray;
+}
+
+.video {
+    max-height: 450px;
+    max-width: 600px;
+}
+
+.no-image {
+    background-color: #333333;
+    border-radius: 10px;
+    height: 450px;
+    width: 600px;
+    max-width: 100%;
+    max-height: auto;
+}
+
+.sticker {
+    cursor: grab;
+}

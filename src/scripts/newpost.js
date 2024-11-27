@@ -2,6 +2,12 @@ let video = document.querySelector("#webcam");
 
 let pauseButton = document.querySelector("#pause");
 
+let useWebcamSection = document.getElementById("using-webcam");
+let useFileSection = document.getElementById("using-file");
+
+let imageFile = document.getElementById("image-file");
+imageFile.onchange = () => imageFromFile();
+
 let canvas = document.getElementById("canvas");
 let imageFromCanvas = document.getElementById("imageFromCanvas");
 
@@ -11,6 +17,9 @@ let dragged_image_offsetY = 0
 
 let dragged_image_width = 0
 let dragged_image_height = 0
+
+const HEIGHT = 450;
+const WIDTH = 600;
 
 
 // Format:
@@ -42,6 +51,19 @@ pauseButton.textContent = "Pause";
 
 let canvasBuffer = null;
 
+function useWebcam() {
+	useWebcamSection.style.display = "block";
+	useFileSection.style.display = "none";
+	video.style.display = "block";
+	canvas.style.display = "none";
+}
+
+function useFile() {
+	useWebcamSection.style.display = "none";
+	useFileSection.style.display = "block";
+	video.style.display = "none";
+	canvas.style.display = "none";
+}
 
 function sendImageToBack() {
 	fetch("/api/createPost.php", {
@@ -67,6 +89,49 @@ function setImageFromCanvas () {
 	let dataURL = canvas.toDataURL("image/png");
 	imageAndStickers.image = dataURL;
 }
+
+function imageFromFile() {
+	var input =  imageFile;
+
+	if (!input || !input.files[0])
+		return ;
+
+	var file = input.files[0];
+	var fr = new FileReader();
+	fr.onload = () => onLoadFile(fr);
+
+    fr.readAsDataURL(file);
+}
+
+function onLoadFile(fr) {
+	var img = new Image();
+	img.onload = () => setCanvasFromFile(img);
+
+	img.src = fr.result;
+}
+
+function setCanvasFromFile(img) {
+	canvas.width = WIDTH;
+	canvas.height = HEIGHT;
+
+	const scalex = WIDTH / img.width;
+	const scaley = HEIGHT / img.height;
+
+	canvasctx.scale(scalex, scaley);
+
+	canvasctx.drawImage(img, 0, 0);
+
+	let imageData = canvasctx.getImageData(0, 0, HEIGHT, WIDTH);
+
+	canvasctx.setTransform(1, 0, 0, 1, 0, 0);
+
+	canvasctx.putImageData(imageData, 0, 0);
+
+	canvas.style.display = "block";
+
+	setImageFromCanvas();
+}
+
 
 function saveStickerToPos(e) {
 	e.preventDefault();

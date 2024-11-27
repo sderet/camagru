@@ -7,6 +7,18 @@
 	color: white;
 	max-width: 700px;
 
+	.postinfo {
+		display: flex;
+		align-items: center;
+	}
+	
+	.like_button {
+		margin-bottom: 0;
+		font-size: larger;
+
+		height: 26px;
+	}
+
 	.username {
 		font-weight: bold;
 		margin-bottom: 0px;

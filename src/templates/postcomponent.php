@@ -7,11 +7,13 @@
 ?>
 
 <div class="main-content-container">
-	<div class="username">
-	    	<a href="/profile/<?php echo $post_content["userid"]; ?>" ><?php echo $post_content["username"]; ?></a>
-		<span class="posted-at" title="<?php echo $post_content["created_at"]; ?>">
-			<?php echo $post_content["created_at"]; ?>
-		</span>
+	<div class="postinfo">
+		<div class="username">
+				<a href="/profile/<?php echo $post_content["userid"]; ?>" ><?php echo $post_content["username"]; ?></a>
+			<span class="posted-at" title="<?php echo $post_content["created_at"]; ?>">
+				<?php echo $post_content["created_at"]; ?>
+			</span>
+		</div>
 		<?php if(isset($_SESSION["logged"]) && $_SESSION["logged"] == true) : ?>
 			<a class="like_button" onclick="likePost(<?php echo $postID; ?>)" id="like-<?php echo $postID; ?>">
 				<?php if(is_already_liked($postID, $_SESSION["id"], $pdo) == true) : ?>

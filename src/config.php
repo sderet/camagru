@@ -5,7 +5,8 @@
                 ["lifetime" => 1800,
                 "path" => "/",
                 "secure" => true,
-                "httponly" => true]
+                "httponly" => true,
+                "samesite" => "Strict"]
         );
 
         //These are the defined authentication environment in the db service

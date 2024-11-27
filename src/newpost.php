@@ -10,8 +10,8 @@
 <html>
 	<head>
 		<?php include(ROOT_PATH . "/templates/head.php"); ?>
+		<link rel="stylesheet" href="/styles/newpost.css">
 	</head>
-
 
 	<body>
 		<header>
@@ -20,20 +20,28 @@
 
 		<div class="body-container">
 			<div class="main-content-container">
-				<button id="pause" onclick="pauseWebcam()" disabled></button>
-				<button id="" onclick="sendImageToBack()">Post image</button>
+
+				<section id="using-file" style="display: none;">
+					<button id="use-webcam" onclick="useWebcam()">Use webcam</button>
+					<input type="file" id="image-file" name="image" accept="image/*" />
+				</section>
+
+				<section id="using-webcam">
+					<button id="use-file" onclick="useFile()">Use image from device</button>
+					<button id="pause" onclick="pauseWebcam()" disabled>Pause</button>
+				</section>
 
 				<video class="video" id="webcam" autoplay="true"></video>
+				<canvas class="video" id="canvas" class="video"></canvas>
 
-				<canvas id="canvas" class="video"></canvas>
+				<button class="post-button" onclick="sendImageToBack()">Post image ></button>
 			</div>
 			<div class="sidebar-container">
-				first sidebar div
 				<div class="stickers-container">
-					<img class="sticker" src='./img/But_aserua1.webp' style="cursor:grab"/>
-					<img class="sticker" src='./img/leosword.png' style="cursor:grab"/>
-					<img class="sticker" src='./img/But_aserua1.webp' style="cursor:grab"/>
-					<img class="sticker" src='./img/But_aserua1.webp' style="cursor:grab"/>
+					<img class="sticker" src='./img/But_aserua1.webp'/>
+					<img class="sticker" src='./img/leosword.png'/>
+					<img class="sticker" src='./img/But_aserua1.webp'/>
+					<img class="sticker" src='./img/But_aserua1.webp'/>
 				</div>
 			</div>
 		</div>
