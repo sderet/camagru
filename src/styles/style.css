@@ -71,15 +71,17 @@ a {
 	}
 }
 
-.posts-container {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-
+.postinfo {
 	span {
 		margin-left: 20px;
 		margin-right: 20px;
 	}
+}
+
+.posts-container {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
 }
 
 .main-content-container {

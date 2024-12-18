@@ -22,3 +22,6 @@ RUN echo 'sendmail_path = /usr/bin/mhsendmail --smtp-addr mailhog:1025' > /usr/l
 RUN mkdir /var/www/html/userimg
 RUN chown www-data:www-data -R /var/www/html/userimg
 RUN chmod 0700 -R /var/www/html/userimg
+
+# Set servername to remove warning
+RUN echo "ServerName localhost" >> /etc/apache2/apache2.conf

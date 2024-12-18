@@ -2,6 +2,8 @@ let video = document.querySelector("#webcam");
 
 let pauseButton = document.querySelector("#pause");
 
+let postButton = document.querySelector("#post-button");
+
 let useWebcamSection = document.getElementById("using-webcam");
 let useFileSection = document.getElementById("using-file");
 
@@ -47,6 +49,7 @@ let canvasctx = canvas.getContext("2d", { willReadFrequently: true });
 
 let isPaused = false;
 pauseButton.disabled = true;
+postButton.disabled = true;
 pauseButton.textContent = "Pause";
 
 let canvasBuffer = null;
@@ -56,6 +59,7 @@ function useWebcam() {
 	useFileSection.style.display = "none";
 	video.style.display = "block";
 	canvas.style.display = "none";
+	postButton.disabled = !video.paused;
 }
 
 function useFile() {
@@ -63,6 +67,7 @@ function useFile() {
 	useFileSection.style.display = "block";
 	video.style.display = "none";
 	canvas.style.display = "none";
+	postButton.disabled = true;
 }
 
 function sendImageToBack() {
@@ -130,6 +135,7 @@ function setCanvasFromFile(img) {
 	canvas.style.display = "block";
 
 	setImageFromCanvas();
+	postButton.disabled = false;
 }
 
 
@@ -182,11 +188,13 @@ function pauseWebcam () {
 video.onpause = () => {
 	isPaused = true;
 	pauseButton.textContent = "Play";
+	postButton.disabled = false;
 }
 
 video.onplay = () => {
 	isPaused = false;
 	pauseButton.textContent = "Pause";
+	postButton.disabled = true;
 }
 
 function capture() {

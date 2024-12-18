@@ -34,7 +34,7 @@
 				<video class="video" id="webcam" autoplay="true"></video>
 				<canvas class="video" id="canvas" class="video"></canvas>
 
-				<button class="post-button" onclick="sendImageToBack()">Post image ></button>
+				<button id="post-button" class="post-button" onclick="sendImageToBack()">Post image ></button>
 			</div>
 			<div class="sidebar-container">
 				<div class="stickers-container">

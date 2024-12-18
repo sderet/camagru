@@ -17,6 +17,32 @@
                         return (false);
         }
 
+        function change_username($id, $new_username, $pdo) {
+                // Add the new user in the database
+                $stmt = $pdo->prepare("UPDATE users SET username = ? WHERE id = ?");
+                if ($stmt == false)
+                        return (false);
+
+                if ($stmt->execute([$new_username, $id])) {
+                        header("Location: /");
+                }
+                else
+                        return (false);
+        }
+
+        function change_mail($id, $new_mail, $pdo) {
+                // Add the new user in the database
+                $stmt = $pdo->prepare("UPDATE users SET mail = ? WHERE id = ?");
+                if ($stmt == false)
+                        return (false);
+
+                if ($stmt->execute([$new_mail, $id])) {
+                        header("Location: /");
+                }
+                else
+                        return (false);
+        }
+
         // Returns the ID of the created post
         function create_post_with_image($username, $image, $pdo)
         {
