@@ -26,11 +26,20 @@
 		</div>
 		<div class="posts-container">
 			<?php 
-				$posts = get_all_postids($pdo);
+				$pageindex = 0;
+				if (filter_input(INPUT_GET, "page", FILTER_VALIDATE_INT)) {
+					$pageindex = $_GET['page'] - 1;
+					if ($pageindex < 0)
+						$pageindex = 0;
+				}
+
+				$posts = get_all_postids_slice($pageindex, $pdo);
 
 				if ($posts) {
-					foreach($posts as $postID) {
-                                                $post_content = get_post_info_from_id($postID, $pdo);
+					foreach($posts as $index=>$postID) {
+						if ($index == 15)
+							break;
+                        $post_content = get_post_info_from_id($postID, $pdo);
 
 						echo '<div class="body-container">';
 
@@ -46,6 +55,18 @@
 					echo "<span>There are no posts here.</span>";
 				}
 			?>
+			<?php if ($posts) : ?>
+				<div class="navigation-buttons">
+					<button onclick="location.href='/<?php echo $pageindex;?>'"
+							<?php if ($pageindex <= 0) echo ' disabled '; ?>>
+						Previous page
+					</button>
+					<button onclick="location.href='/<?php echo $pageindex + 2;?>'"
+							<?php if (count($posts) <= 15) echo ' disabled '; ?>>
+						Next page
+					</button>
+				</div>
+			<?php endif; ?>
 		</div>
 
 		<?php include(ROOT_PATH . "/templates/footer.php"); ?>

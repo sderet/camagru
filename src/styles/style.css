@@ -152,6 +152,25 @@ a {
 	}
 }
 
+.navigation-buttons {
+	align-self: center;
+
+	button {
+		background-color: lightgray;
+	
+		border: none;
+		border-radius: 5px;
+		padding: 5px 10px 5px 10px;
+		font-weight: bold;
+	
+		align-self: end;
+	}
+	
+	button:hover {
+		background-color: gray;
+	}
+}
+
 header {
 	background-color: #1b1919;
 	display: flex;

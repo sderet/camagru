@@ -2,7 +2,9 @@ RewriteEngine On
 
 RewriteRule ^post/([0-9]+)/?$ post.php?postid=$1 [NC,L]
 
-RewriteRule ^profile/([0-9]+)/?$ profile/profile.php?userid=$1 [NC,L]
+RewriteRule ^profile/([0-9]+)/?$ profile/profile.php?userid=$1 [NC,QSA,L]
+
+RewriteRule ^/?([0-9]+)/?$ index.php?page=$1 [NC,L]
 
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME} !-f

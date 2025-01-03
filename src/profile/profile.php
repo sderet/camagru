@@ -36,7 +36,15 @@
 		<?php endif ; ?>
 		<div class="posts-container">
 			<?php 
-				$posts = get_postids_from_user($_GET['userid'], $pdo);
+
+				$pageindex = 0;
+				if (filter_input(INPUT_GET, "page", FILTER_VALIDATE_INT)) {
+					$pageindex = $_GET['page'] - 1;
+					if ($pageindex < 0)
+						$pageindex = 0;
+				}
+
+				$posts = get_postids_from_user_slice($_GET['userid'], $pageindex, $pdo);
 
 				if ($posts) {
 					foreach($posts as $postID) {
