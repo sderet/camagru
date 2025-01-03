@@ -162,7 +162,6 @@ if (navigator.mediaDevices.getUserMedia) {
   navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" } })
     .then(function (stream) {
       video.srcObject = stream;
-	  pauseButton.disabled = false;
     })
     .catch(function (error) {
       console.log("An error occured:", error);
@@ -259,6 +258,8 @@ items.forEach(function (item) {
   item.addEventListener('dragstart', selectSticker);
   //item.addEventListener('dragend', handleDragEnd);
 });
+
+video.addEventListener('loadeddata', () => { pauseButton.disabled = false }, false);
 
 canvas.addEventListener("dragenter", (event) => { saveCurrentCanvas(event) });
   

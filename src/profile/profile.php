@@ -47,15 +47,17 @@
 				$posts = get_postids_from_user_slice($_GET['userid'], $pageindex, $pdo);
 
 				if ($posts) {
-					foreach($posts as $postID) {
-                                                $post_content = get_post_info_from_id($postID, $pdo);
+					foreach($posts as $index=>$postID) {
+						if ($index == 15)
+							break;
+                        $post_content = get_post_info_from_id($postID, $pdo);
 
 						echo '<div class="body-container">';
 
-                                                if (!$post_content)
-                                                        echo "There was an error retrieving this post. Oops!";
-                                                else
-						        include(ROOT_PATH . "/templates/postcomponent.php");
+						if (!$post_content)
+							echo "There was an error retrieving this post. Oops!";
+						else
+						    include(ROOT_PATH . "/templates/postcomponent.php");
 						
 						echo '</div>';
 					}
@@ -64,6 +66,18 @@
 					echo "There are no posts here.";
 				}
 			?>
+			<?php if ($posts) : ?>
+				<div class="navigation-buttons">
+					<button onclick="location.href='/<?php echo $pageindex;?>'"
+							<?php if ($pageindex <= 0) echo ' disabled '; ?>>
+						Previous page
+					</button>
+					<button onclick="location.href='/<?php echo $pageindex + 2;?>'"
+							<?php if (count($posts) <= 15) echo ' disabled '; ?>>
+						Next page
+					</button>
+				</div>
+			<?php endif; ?>
 		</div>
 
 		<?php include(ROOT_PATH . "/templates/footer.php"); ?>
