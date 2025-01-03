@@ -1,17 +1,17 @@
-let video = document.querySelector("#webcam");
+const video = document.querySelector("#webcam");
 
-let pauseButton = document.querySelector("#pause");
+const pauseButton = document.querySelector("#pause");
 
-let postButton = document.querySelector("#post-button");
+const postButton = document.querySelector("#post-button");
 
-let useWebcamSection = document.getElementById("using-webcam");
-let useFileSection = document.getElementById("using-file");
+const useWebcamSection = document.getElementById("using-webcam");
+const useFileSection = document.getElementById("using-file");
 
-let imageFile = document.getElementById("image-file");
+const imageFile = document.getElementById("image-file");
 imageFile.onchange = () => imageFromFile();
 
-let canvas = document.getElementById("canvas");
-let imageFromCanvas = document.getElementById("imageFromCanvas");
+const canvas = document.getElementById("canvas");
+const imageFromCanvas = document.getElementById("imageFromCanvas");
 
 let dragged_image = ""
 let dragged_image_offsetX = 0
@@ -40,6 +40,10 @@ let imageAndStickers = {
 	image: "",
 	stickers: []
 };
+let imageAndStickersTmp = {
+	image: "",
+	stickers: []
+};
 
 canvas.width = 0;
 canvas.height= 0;
@@ -57,9 +61,27 @@ let canvasBuffer = null;
 function useWebcam() {
 	useWebcamSection.style.display = "block";
 	useFileSection.style.display = "none";
-	video.style.display = "block";
-	canvas.style.display = "none";
+	video.style.display = video.paused ? "none" : "block";
+	canvas.style.display = video.paused ? "block" : "none";
 	postButton.disabled = !video.paused;
+
+	imageAndStickers = imageAndStickersTmp;
+	imageAndStickersTmp = {
+		image: "",
+		stickers: []
+	};
+	
+	if (video.paused) {
+		var img = new Image();
+		img.onload = () => {
+			setCanvasFromFile(img);
+			imageAndStickers.stickers.forEach((sticker) => {
+				drawImage("img/" + sticker.name, sticker.posX, sticker.posY);
+			});
+		}
+	
+		img.src = imageAndStickers.image;
+	}
 }
 
 function useFile() {
@@ -68,6 +90,12 @@ function useFile() {
 	video.style.display = "none";
 	canvas.style.display = "none";
 	postButton.disabled = true;
+
+	imageAndStickersTmp = imageAndStickers;
+	imageAndStickers = {
+		image: "",
+		stickers: []
+	};
 }
 
 function sendImageToBack() {
@@ -219,11 +247,14 @@ function saveCurrentCanvas(e) {
 	canvasBuffer = canvasctx.getImageData(0, 0, width, height);
 }
 
-function drawImage(imageSrc) {
+function drawImage(imageSrc, posX, posY) {
+	posX = posX || 0;
+	posY = posY || 0;
+
 	let image = new Image();
 	image.src = imageSrc;
 	image.onload = () => {
-		canvasctx.drawImage(image, 0, 0);
+		canvasctx.drawImage(image, posX, posY);
 	}
 }
 
