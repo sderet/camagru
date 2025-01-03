@@ -198,3 +198,14 @@ footer {
 footer div:first-child {
 	margin-bottom: 10px;
 }
+
+
+@media (max-width: 850px) {
+	.body-container {
+		flex-direction: column;
+	}
+
+	.post-image {
+		width: 100%;
+	}
+}

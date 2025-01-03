@@ -103,3 +103,16 @@
 		}
 	}
 }
+
+@media (max-width: 850px) {
+	
+	.main-content-container {
+		max-width: 100%;
+	}
+
+	.sidebar-container {
+		margin-top: 0px;
+		max-width: 100%;
+		max-height: 200px;
+	}
+}

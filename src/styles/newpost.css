@@ -30,3 +30,19 @@ button:hover {
 .sticker {
     cursor: grab;
 }
+
+@media (max-width: 850px) {
+    #webcam {
+        max-width: 100%;
+    }
+
+    #canvas {
+        max-width: 100%;
+    }
+
+    .stickers-container {
+        .sticker {
+          width: 20%;
+        }
+      }
+}

@@ -140,10 +140,9 @@ function setCanvasFromFile(img) {
 
 
 function saveStickerToPos(e) {
-	e.preventDefault();
+	e.preventDefault?.();
 
-	let posX = e.pageX - canvas.offsetLeft - dragged_image_offsetX;
-	let posY = e.pageY - canvas.offsetTop - dragged_image_offsetY;
+	let [posX, posY] = getRealPosition(e);
 
 	let split_image_name = dragged_image.split('/')
 
@@ -213,6 +212,7 @@ function flushcanvas() {
 
 function saveCurrentCanvas(e) {
 	e.preventDefault();
+
 	let width = canvas.width;
 	let height = canvas.height;
 
@@ -228,10 +228,10 @@ function drawImage(imageSrc) {
 }
 
 function drawTempPosition(e) {
-	e.preventDefault();
-	
-	let posX = e.pageX - canvas.offsetLeft - dragged_image_offsetX;
-	let posY = e.pageY - canvas.offsetTop - dragged_image_offsetY;
+	e.preventDefault?.();
+
+	let [posX, posY] = getRealPosition(e);
+
 	let image = new Image();
 	image.src = dragged_image;
 	image.onload = () => {
@@ -240,12 +240,30 @@ function drawTempPosition(e) {
 	}
 }
 
+function getRealPosition(e) {
+	let rect = canvas.getBoundingClientRect();
+    let scaleX = canvas.width / rect.width;
+    let scaleY = canvas.height / rect.height;
+
+	return [
+		(e.clientX - rect.left) * scaleX - (dragged_image_offsetX),
+		(e.clientY - rect.top) * scaleY - (dragged_image_offsetY)
+	]
+}
+
 function restoreCanvas(e) {
-	e.preventDefault();
+	e.preventDefault?.();
 	canvasctx.putImageData(canvasBuffer, 0, 0);
 }
 
-function selectSticker(e) {
+function selectStickerTouch(e) {
+	e.preventDefault();
+
+	selectSticker.call(this);
+	saveCurrentCanvas(e);
+}
+
+function selectSticker() {
 	dragged_image = this.src
 	dragged_image_offsetX = this.naturalWidth / 2
 	dragged_image_offsetY = this.naturalHeight / 2
@@ -253,9 +271,37 @@ function selectSticker(e) {
 	dragged_image_height = this.naturalHeight
 }
 
+function handleTouchMove(e) {
+	e = e.touches[0];
+
+	let rect = canvas.getBoundingClientRect();
+	let top = rect.top;
+	let bottom = rect.bottom;
+
+	if (e.pageY >= top && e.pageY <= bottom)
+		drawTempPosition(e);
+	else
+		restoreCanvas(e);
+}
+
+function handleTouchEnd(e) {
+	e = e.changedTouches[0];
+
+	let rect = canvas.getBoundingClientRect();
+	let top = rect.top;
+	let bottom = rect.bottom;
+
+	if (e.pageY >= top && e.pageY <= bottom) {
+		saveStickerToPos(e);
+	}
+}
+
 let items = document.querySelectorAll('.sticker');
 items.forEach(function (item) {
   item.addEventListener('dragstart', selectSticker);
+  item.addEventListener('touchstart', selectStickerTouch);
+  item.addEventListener("touchmove", (event) => { handleTouchMove(event) });
+  item.addEventListener('touchend', (event) => { handleTouchEnd(event) });
   //item.addEventListener('dragend', handleDragEnd);
 });
 
@@ -268,3 +314,4 @@ canvas.addEventListener("dragover", (event) => { drawTempPosition(event) });
 canvas.addEventListener("dragleave", (event) => { restoreCanvas(event) });
 
 canvas.addEventListener('drop', (event) => { saveStickerToPos(event) });
+
