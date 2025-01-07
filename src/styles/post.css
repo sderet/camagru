@@ -44,6 +44,7 @@
 
 .sidebar-container {
 	max-width: 30%;
+	max-height: 700px;
 }
 
 .comments {

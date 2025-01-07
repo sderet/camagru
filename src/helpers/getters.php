@@ -39,20 +39,22 @@
         function get_user_info_from_id($id, $pdo) {
                 $username = '';
                 $mail = '';
+                $mail_from_comments = false;
 
-                $stmt = $pdo->prepare("SELECT username, mail FROM users WHERE id = ?");
+                $stmt = $pdo->prepare("SELECT username, mail, mail_from_comments FROM users WHERE id = ?");
                 if ($stmt->execute([$id]) == false) 
                         return (false);
 
 		if ($stmt->rowCount() != 1)
                         return (false);
 
-		[$username, $mail] = $stmt->fetch();
+		[$username, $mail, $mail_from_comments] = $stmt->fetch();
 
                 return ([
                         "id" => $id,
                         "username" => $username,
-                        "mail" => $mail
+                        "mail" => $mail,
+                        "mail_from_comments" => $mail_from_comments
                 ]);
         }
 

@@ -1,13 +1,7 @@
-/* Hide scrollbar for Chrome, Safari and Opera */
-html::-webkit-scrollbar {
-	display: none;
-}
 html {
 	/*background-color: #1b1919;*/
 	
 	background-color: #333333;
-	-ms-overflow-style: none;  /* IE and Edge */
-	scrollbar-width: none;  /* Firefox */
 }
 
 body {

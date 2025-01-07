@@ -29,7 +29,8 @@
 					<div style="margin-left: 30px;">
 						<a href="/auth/change_username">Change username</a><br>
 						<a href="/auth/change_password">Change password</a><br>
-						<a href="/auth/change_mail">Change email address</a>
+						<a href="/auth/change_mail">Change email address</a><br>
+						<a href="/auth/change_mail_preferences">Change email preferences<a>
 					</div>
 				<?php endif ; ?>
 			</div>

@@ -78,6 +78,15 @@
                 if ($stmt->execute([$postID, $userID, $content]) == false)
                         return (false);
 
+                $to = get_user_info_from_id(get_post_info_from_id($postID, $pdo)['userid'], $pdo);
+
+                if ($to && $to['mail_from_comments']) {
+                        require_once ROOT_PATH . "/api/mail.php";
+                        sendCommentMail($_SESSION['username'], $to['mail'], $postID);
+                }
+                else if (!$to)
+                        return (false);
+
                 return (true);
 
         }

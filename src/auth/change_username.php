@@ -34,6 +34,8 @@
 				if (!$error_text) {
 					if (!change_username($_SESSION["id"], $new_username, $pdo))
 						$error_text = "Something went wrong! Please try again later.<br>";
+					else
+						$_SESSION["username"] = $new_username;
 				}
 			}
 			else

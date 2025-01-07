@@ -10,6 +10,7 @@ CREATE TABLE IF NOT EXISTS users (
         mail VARCHAR(255) NOT NULL UNIQUE,
         confirmed_mail BOOLEAN NOT NULL DEFAULT 0,
         mail_confirm_id VARCHAR(32) NOT NULL UNIQUE,
+        mail_from_comments BOOLEAN NOT NULL DEFAULT 1,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 
