@@ -1,4 +1,21 @@
 <?php
+        function check_correct_password($password, $pdo) {
+                $db_password = '';
+
+		$stmt = $pdo->prepare("SELECT password FROM users WHERE id = ?");
+
+                if ($stmt->execute([$_SESSION["id"]]) == false)
+                        return (false);
+		if ($stmt->rowCount() != 1)
+                        return (false);
+
+		[$db_password] = $stmt->fetch();
+
+                if (password_verify($password, $db_password))
+                        return (true);
+                return (false);
+        }
+
         function get_user_info_from_name($username, $pdo) {
                 $id = '';
                 $mail = '';
