@@ -86,9 +86,9 @@
 
 		<div class="body-container">
 			<form action="change_mail.php" method="post" class="main-content-container">
+				<h3>Make sure your new email address is correct! Your account will be locked until you validate it through the new address.</h3>
                                 <label for="current_password">Current password:</label>
 				<input id="current_password" type="password" name="current_password" required="true" value="" />
-                <h3>Make sure your new email address is correct! Your account will be locked until you validate it through the new address.</h3>
 
                                 <label for="new_mail">New mail:</label>
 				<input id="new_mail" type="mail" name="new_mail" required="true" value="" />

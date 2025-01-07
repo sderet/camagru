@@ -23,6 +23,9 @@
 				<?php endif ; ?>
 			</a>
 		<?php endif ; ?>
+		<?php if(isset($_SESSION["logged"]) && $_SESSION["logged"] == true && $post_content["userid"] == $_SESSION["id"]) : ?>
+			<a class="delete-button" href="/auth/deletepost.php?postid=<?php echo $postID; ?>">Delete</a>
+		<?php endif ; ?>
 	</div>
 	<?php if (!empty($post_content["content"])) : ?>
 		<div class="post-text">
