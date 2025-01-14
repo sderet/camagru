@@ -129,6 +129,8 @@ a {
 
 	border-radius: 10px;
 
+	min-height: 100px;
+
 	.sidebar-title{
 		font-size: large;
 		font-weight: bold;
@@ -142,7 +144,7 @@ a {
 	flex-wrap: wrap;
 
 	.sticker {
-		width: 50%;
+		max-width: 50%;
 	}
 }
 

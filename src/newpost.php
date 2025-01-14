@@ -18,25 +18,31 @@
 			<?php include(ROOT_PATH . "/templates/header.php"); ?>
 		</header>
 
-		<div class="body-container">
-			<div class="main-content-container">
+		<div class="overall-container">
+			<div class="body-container">
+				<div class="main-content-container">
 
-				<section id="using-file" style="display: none;">
-					<button id="use-webcam" onclick="useWebcam()">Use webcam</button>
-					<input type="file" id="image-file" name="image" accept="image/*" />
-				</section>
+					<section id="using-file" style="display: none;">
+						<button id="use-webcam" onclick="useWebcam()">Use webcam</button>
+						<input type="file" id="image-file" name="image" accept="image/*" />
+					</section>
 
-				<section id="using-webcam">
-					<button id="use-file" onclick="useFile()">Use image from device</button>
-					<button id="pause" onclick="pauseWebcam()" disabled>Pause</button>
-				</section>
+					<section id="using-webcam">
+						<button id="use-file" onclick="useFile()">Use image from device</button>
+						<button id="pause" onclick="pauseWebcam()" disabled>Pause</button>
+					</section>
 
-				<video class="video" id="webcam" autoplay="true"></video>
-				<canvas class="video" id="canvas" class="video"></canvas>
+					<video class="video" id="webcam" autoplay="true"></video>
+					<canvas class="video" id="canvas" class="video"></canvas>
 
-				<button id="post-button" class="post-button" onclick="sendImageToBack()">Post image ></button>
+					<button id="post-button" class="post-button" onclick="sendImageToBack()">Post image ></button>
+				</div>
+				<div class="sidebar-container">
+					<div id="previous-images" class="stickers-container">
+					</div>
+				</div>
 			</div>
-			<div class="sidebar-container">
+			<div class="sidebar-stickers-container">
 				<div class="stickers-container">
 					<img class="sticker" src='./img/But_aserua1.webp'/>
 					<img class="sticker" src='./img/leosword.png'/>

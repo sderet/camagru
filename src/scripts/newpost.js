@@ -4,6 +4,8 @@ const pauseButton = document.querySelector("#pause");
 
 const postButton = document.querySelector("#post-button");
 
+const previousImagesSection = document.querySelector("#previous-images");
+
 const useWebcamSection = document.getElementById("using-webcam");
 const useFileSection = document.getElementById("using-file");
 
@@ -44,6 +46,8 @@ let imageAndStickersTmp = {
 	image: "",
 	stickers: []
 };
+
+let previousImages = [];
 
 canvas.width = 0;
 canvas.height= 0;
@@ -118,9 +122,37 @@ function sendImageToBack() {
 	})
 }
 
+function addImageToHistory() {
+	const node = document.createElement("img");
+	node.className = "sticker ungrabbable";
+	node.src = imageAndStickers.image;
+	
+	node.addEventListener("click", (event) => {
+		var img = new Image();
+		img.onload = () => setCanvasFromFile(img);
+	
+		img.src = event.target.src;
+
+		imageAndStickers.stickers = [];
+
+		if (!isPaused)
+			pauseWebcam();
+	});
+
+	previousImagesSection.appendChild(node);
+
+	if (imageAndStickers.image !== "") {
+		previousImages.push(structuredClone(imageAndStickers));
+		if (previousImages.length > 8)
+			previousImages.splice(0, 1);
+	}
+}
+
 function setImageFromCanvas () {
 	let dataURL = canvas.toDataURL("image/png");
 	imageAndStickers.image = dataURL;
+	
+	addImageToHistory();
 }
 
 function imageFromFile() {
@@ -180,7 +212,7 @@ function saveStickerToPos(e) {
 		posY: posY,
 		width: dragged_image_width,
 		height: dragged_image_height
-	})
+	});
 }
 
 
