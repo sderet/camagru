@@ -126,7 +126,7 @@ function addImageToHistory() {
 	const node = document.createElement("img");
 	node.className = "sticker ungrabbable";
 	node.src = imageAndStickers.image;
-	
+
 	node.addEventListener("click", (event) => {
 		var img = new Image();
 		img.onload = () => setCanvasFromFile(img);
@@ -143,15 +143,17 @@ function addImageToHistory() {
 
 	if (imageAndStickers.image !== "") {
 		previousImages.push(structuredClone(imageAndStickers));
-		if (previousImages.length > 8)
+		if (previousImages.length > 8) {
 			previousImages.splice(0, 1);
+			previousImagesSection.removeChild(previousImagesSection.firstElementChild)
+		}
 	}
 }
 
 function setImageFromCanvas () {
 	let dataURL = canvas.toDataURL("image/png");
 	imageAndStickers.image = dataURL;
-	
+
 	addImageToHistory();
 }
 
