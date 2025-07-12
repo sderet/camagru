@@ -1,4 +1,5 @@
 const video = document.querySelector("#webcam");
+let webcam_issues = false
 
 const pauseButton = document.querySelector("#pause");
 
@@ -66,7 +67,7 @@ function useWebcam() {
 	useWebcamSection.style.display = "block";
 	useFileSection.style.display = "none";
 	video.style.display = video.paused ? "none" : "block";
-	canvas.style.display = video.paused ? "block" : "none";
+	canvas.style.display = video.paused && webcam_issues === false ? "block" : "none";
 	postButton.disabled = !video.paused;
 
 	imageAndStickers = imageAndStickersTmp;
@@ -94,6 +95,8 @@ function useFile() {
 	video.style.display = "none";
 	canvas.style.display = "none";
 	postButton.disabled = true;
+	if (!isPaused)
+		pauseWebcam(false);
 
 	imageAndStickersTmp = imageAndStickers;
 	imageAndStickers = {
@@ -129,14 +132,14 @@ function addImageToHistory() {
 
 	node.addEventListener("click", (event) => {
 		var img = new Image();
-		img.onload = () => setCanvasFromFile(img);
+		img.onload = () => setCanvasFromFile(img, false);
 	
 		img.src = event.target.src;
 
 		imageAndStickers.stickers = [];
 
 		if (!isPaused)
-			pauseWebcam();
+			pauseWebcam(false);
 	});
 
 	previousImagesSection.appendChild(node);
@@ -150,11 +153,12 @@ function addImageToHistory() {
 	}
 }
 
-function setImageFromCanvas () {
+function setImageFromCanvas (add_to_history = true) {
 	let dataURL = canvas.toDataURL("image/png");
 	imageAndStickers.image = dataURL;
 
-	addImageToHistory();
+	if (add_to_history)
+		addImageToHistory();
 }
 
 function imageFromFile() {
@@ -177,7 +181,7 @@ function onLoadFile(fr) {
 	img.src = fr.result;
 }
 
-function setCanvasFromFile(img) {
+function setCanvasFromFile(img, add_to_history = true) {
 	canvas.width = WIDTH;
 	canvas.height = HEIGHT;
 
@@ -196,7 +200,7 @@ function setCanvasFromFile(img) {
 
 	canvas.style.display = "block";
 
-	setImageFromCanvas();
+	setImageFromCanvas(add_to_history);
 	postButton.disabled = false;
 }
 
@@ -225,16 +229,18 @@ if (navigator.mediaDevices.getUserMedia) {
       video.srcObject = stream;
     })
     .catch(function (error) {
-      console.log("An error occured:", error);
+      console.log("An error occured from the getUserMedia API:", error);
+	  webcam_issues = true
     });
 }
 
-function pauseWebcam () {
+function pauseWebcam (do_capture = true) {
 	if (isPaused === false)
 	{
 		video.pause();
 		video.style.display = "none";
-		capture();
+		if (do_capture)
+			capture();
 	}
 	else
 	{
