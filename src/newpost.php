@@ -46,8 +46,8 @@
 				<div class="stickers-container">
 					<img class="sticker" src='./img/But_aserua1.webp'/>
 					<img class="sticker" src='./img/leosword.png'/>
-					<img class="sticker" src='./img/But_aserua1.webp'/>
-					<img class="sticker" src='./img/But_aserua1.webp'/>
+					<img class="sticker" src='./img/jamoe.webp'/>
+					<img class="sticker" src='./img/1f44d.png'/>
 				</div>
 			</div>
 		</div>

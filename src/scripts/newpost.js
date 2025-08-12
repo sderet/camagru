@@ -75,6 +75,9 @@ function useWebcam() {
 		image: "",
 		stickers: []
 	};
+
+	if (imageAndStickers.stickers.length < 1)
+		postButton.disabled = true;
 	
 	if (video.paused) {
 		var img = new Image();
@@ -103,6 +106,7 @@ function useFile() {
 		image: "",
 		stickers: []
 	};
+	postButton.disabled = true;
 }
 
 function sendImageToBack() {
@@ -140,6 +144,7 @@ function addImageToHistory() {
 
 		if (!isPaused)
 			pauseWebcam(false);
+		postButton.disabled = true;
 	});
 
 	previousImagesSection.appendChild(node);
@@ -201,7 +206,6 @@ function setCanvasFromFile(img, add_to_history = true) {
 	canvas.style.display = "block";
 
 	setImageFromCanvas(add_to_history);
-	postButton.disabled = false;
 }
 
 
@@ -219,6 +223,7 @@ function saveStickerToPos(e) {
 		width: dragged_image_width,
 		height: dragged_image_height
 	});
+	postButton.disabled = false;
 }
 
 
@@ -248,13 +253,13 @@ function pauseWebcam (do_capture = true) {
 		video.style.display = "block";
 		flushcanvas();
 		imageAndStickers["stickers"] = [];
+		postButton.disabled = true;
 	}
 }
 
 video.onpause = () => {
 	isPaused = true;
 	pauseButton.textContent = "Play";
-	postButton.disabled = false;
 }
 
 video.onplay = () => {

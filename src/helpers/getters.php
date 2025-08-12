@@ -88,7 +88,7 @@
                         LIMIT ?, 16
                 ");
 
-                if ($stmt->execute([$index * 15]) == false)
+                if ($stmt->execute([$index * 10]) == false)
                         return (false);
 
 		if ($stmt->rowCount() < 1)
@@ -135,7 +135,7 @@
                         LIMIT ?, 16
                 ");
 
-                if ($stmt->execute([$userID, $index * 15]) == false)
+                if ($stmt->execute([$userID, $index * 10]) == false)
                         return (false);
 
 		if ($stmt->rowCount() < 1)

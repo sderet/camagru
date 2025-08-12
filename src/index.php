@@ -37,7 +37,7 @@
 
 				if ($posts) {
 					foreach($posts as $index=>$postID) {
-						if ($index == 15)
+						if ($index == 10)
 							break;
                         $post_content = get_post_info_from_id($postID, $pdo);
 
@@ -62,7 +62,7 @@
 						Previous page
 					</button>
 					<button onclick="location.href='/<?php echo $pageindex + 2;?>'"
-							<?php if (count($posts) <= 15) echo ' disabled '; ?>>
+							<?php if (count($posts) <= 10) echo ' disabled '; ?>>
 						Next page
 					</button>
 				</div>
