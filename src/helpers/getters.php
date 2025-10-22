@@ -85,7 +85,7 @@
                         "SELECT posts.id
                         FROM posts
                         ORDER BY created_at DESC
-                        LIMIT ?, 16
+                        LIMIT ?, 10
                 ");
 
                 if ($stmt->execute([$index * 10]) == false)
@@ -132,7 +132,32 @@
                         FROM posts
                         WHERE posts.userID = ?
                         ORDER BY created_at DESC
-                        LIMIT ?, 16
+                        LIMIT ?, 10
+                ");
+
+                if ($stmt->execute([$userID, $index * 10]) == false)
+                        return (false);
+
+		if ($stmt->rowCount() < 1)
+                        return (false);
+
+                $postIDs = [];
+                $postID = '';
+
+                while ([$postID] = $stmt->fetch())
+                        array_push($postIDs, $postID);
+
+                return ($postIDs);
+        }
+
+        function get_postids_from_likes_slice($userID, $index, $pdo) {
+                $stmt = $pdo->prepare(
+                        "SELECT posts.id
+                        FROM posts
+                        INNER JOIN likes ON posts.id = likes.postID
+                        WHERE likes.userID = ?
+                        ORDER BY created_at DESC
+                        LIMIT ?, 10
                 ");
 
                 if ($stmt->execute([$userID, $index * 10]) == false)

@@ -27,6 +27,8 @@
 				<h2><?php echo $userinfo["username"]; ?></h2>
 				<?php if (isset($_SESSION["id"]) && $_GET['userid'] == $_SESSION["id"]) : ?>
 					<div style="margin-left: 30px;">
+						<a href="/likes">Likes</a><br>
+						<br>
 						<a href="/auth/change_username">Change username</a><br>
 						<a href="/auth/change_password">Change password</a><br>
 						<a href="/auth/change_mail">Change email address</a><br>
