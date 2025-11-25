@@ -44,9 +44,11 @@
 			</div>
 			<div class="sidebar-stickers-container">
 				<div class="stickers-container">
-					<img class="sticker" src='./img/But_aserua1.webp'/>
-					<img class="sticker" src='./img/leosword.png'/>
+					<img class="sticker" src='./img/42_Logo.svg.png'/>
+					<img class="sticker" src='./img/crying.png'/>
 					<img class="sticker" src='./img/jamoe.png'/>
+					<img class="sticker" src='./img/But_aserua1.png'/>
+					<img class="sticker" src='./img/leosword.png'/>
 					<img class="sticker" src='./img/1f44d.png'/>
 				</div>
 			</div>

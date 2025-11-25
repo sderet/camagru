@@ -2,7 +2,7 @@
 `docker build -t camagru:php_img .`
 
 ### Build and start:
-`docker-compose up --build`
+`docker compose up --build`
 
 ### Remove \<none\> stuff
 `docker image prune`
@@ -11,5 +11,5 @@
 `docker images`
 
 ### Maybe do this if you get that one error about something being an empty string or whatever
-`docker-compose down --remove-orphans`
+`docker compose down --remove-orphans`
 

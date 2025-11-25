@@ -83,7 +83,7 @@ button:hover {
 
     .stickers-container {
         .sticker {
-          width: 20%;
+            max-height: 130px;
         }
       }
 }
